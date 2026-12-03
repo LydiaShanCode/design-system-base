@@ -1,6 +1,6 @@
 ---
 name: ui-polish-checklist
-description: A one-page pass/fail checklist for "why does this UI feel cheap?", synthesised from Emil Kowalski's (ex-Linear) timing, easing and polish rules. Use for a quick final sweep of a component or screen before shipping. For the full philosophy use emil-design-eng; for a strict motion audit use review-animations.
+description: A one-page pass/fail checklist for "why does this UI feel cheap?", synthesised from Emil Kowalski's (ex-Linear) timing, easing and polish rules. Use for a quick final sweep of a component or screen before shipping. For the full philosophy use emil-design-eng; for a strict motion audit use review-animations; for a full layout-shift hunt use fix-layout-shift.
 ---
 
 # UI polish checklist
@@ -58,6 +58,18 @@ Go through each section. Every "no" is a finding. Report findings as a `| Before
 - [ ] The defaults are sharp out of the box. Most people never change config.
 - [ ] Setup is one line where possible (mount `<Toaster />` once, call `toast()` anywhere).
 - [ ] Watched at 2–5x slow motion in DevTools, then reviewed again the next day with fresh eyes.
+
+## 9. Layout shift
+- [ ] Checked on Slow 4G with the cache off, at 390px and 1440px. A fast warm load proves nothing.
+- [ ] Images, video, embeds and avatars have set dimensions or `aspect-ratio`, so space is reserved before they arrive.
+- [ ] Web-font fallbacks are metric-matched, so the swap doesn't reflow text.
+- [ ] Counters, prices, timers and timestamps use `tabular-nums`, so the text around them stays put as they update.
+- [ ] Skeletons are the same size as the content they stand in for.
+- [ ] Nothing shifts after interaction: error text doesn't push the submit button, "Copied!" doesn't resize its button, hover doesn't bold or add a border, dialogs don't jump the page when the scrollbar hides.
+- [ ] Each shift is fixed at its cause. Never hide, fade or delay content to mask a jump.
+- [ ] Expected movement (opening an accordion, adding an item) is not a finding.
+
+For a full hunt across every route and flow, with before and after videos, run `fix-layout-shift` (Emil Kowalski, [Dec 2, 2026](https://x.com/emilkowalski/status/2128144147479708045)).
 
 ## Why it matters
 Users rarely name a 160ms curve, but they feel cheap UI. When working software is everywhere, taste is the moat, and taste is trained: use the best apps daily and work out why their details feel right, past "vibes".
