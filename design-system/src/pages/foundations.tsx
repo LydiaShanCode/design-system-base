@@ -155,6 +155,60 @@ export function Radius() {
   )
 }
 
+const SPACES: [string, string, string, number][] = [
+  ['--space-fact', '1. Two parts of the same fact?', 'A title and its subline', 2],
+  ['--space-label', '2. Does one label the other?', 'Icon and label, label and field', 4],
+  ['--space-sibling', '3. Siblings in one group?', 'Items in a list, buttons in a row', 8],
+  ['--space-group', '4. Different groups?', 'A form group and the next', 16],
+  ['--space-section', '5. Different sections?', 'Sections of a page or panel', 24],
+  ['--space-region', '6. Different regions of the page?', 'Sidebar, header and main content', 40],
+]
+
+const PADS: [string, string, number][] = [
+  ['--pad-card', 'Cards', 16],
+  ['--pad-modal', 'Modals', 24],
+  ['--pad-modal-lg', 'Large modals', 32],
+]
+
+export function Spacing() {
+  return (
+    <>
+      <PageHeader
+        title="Spacing"
+        lead="Name a space by its job and let the size follow. Ask these questions in order and stop at the first yes. Click a card to copy its token."
+      />
+      <SwatchGrid>
+        {SPACES.map(([token, question, use, px]) => (
+          <Swatch key={token} token={token} name={question} value={`${px}px · ${use}`}>
+            <span className="ds-space-demo">
+              <span className="ds-space-demo__block" />
+              <span className="ds-space-demo__gap" style={{ width: `var(${token})` }} />
+              <span className="ds-space-demo__block" />
+            </span>
+          </Swatch>
+        ))}
+      </SwatchGrid>
+      <section className="ds-block">
+        <SectionTitle>Containers</SectionTitle>
+        <p className="ds-prose">Cards get 16, modals 24 and large modals 32. The gap between blocks inside a container matches its padding.</p>
+        <SwatchGrid>
+          {PADS.map(([token, name, px]) => (
+            <Swatch key={token} token={token} name={name} value={`${px}px padding and block gap`}>
+              <span className="ds-pad-demo" style={{ padding: `calc(var(${token}) / 2)` }}>
+                <span className="ds-space-demo__block" />
+              </span>
+            </Swatch>
+          ))}
+        </SwatchGrid>
+      </section>
+      <section className="ds-block">
+        <SectionTitle>Why it's written as questions</SectionTitle>
+        <p className="ds-prose">A scale is not a rule. A designer tries 12px, sees it's tight and bumps it to 16. An agent has no eyes, so every value on the scale looks equally valid. It can read the markup and tell a label from a sibling, though. The same six questions live in the spacing skill agents load before they build. Adapted from Michael Barsky's spacing system at Rogo.</p>
+      </section>
+    </>
+  )
+}
+
 const SHADOWS: [string, string, string][] = [
   ['--shadow-low', 'Low', 'Cards and secondary buttons, with a border'],
   ['--shadow-medium', 'Medium', 'Menus, tooltips and popovers'],

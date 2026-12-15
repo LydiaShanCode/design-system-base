@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import { CheckMotion, MenuMotion, PressMotion, ToggleMotion, TooltipMotion } from './pages/animations'
-import { Brand, Colors, Radius, Shadows } from './pages/foundations'
+import { Brand, Colors, Radius, Shadows, Spacing } from './pages/foundations'
 import {
   AvatarPage,
   BadgePage,
@@ -31,6 +31,7 @@ export const GROUPS: Group[] = [
       { slug: 'brand', title: 'Brand', Component: Brand },
       { slug: 'colors', title: 'Colors', Component: Colors },
       { slug: 'radius', title: 'Radius', Component: Radius },
+      { slug: 'spacing', title: 'Spacing', Component: Spacing },
       { slug: 'shadows', title: 'Shadows', Component: Shadows },
     ],
   },

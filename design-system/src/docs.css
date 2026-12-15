@@ -390,6 +390,34 @@ body {
   background: var(--bg-raised);
 }
 
+.ds-space-demo {
+  display: flex;
+  align-items: center;
+  height: 48px;
+}
+
+.ds-space-demo__block {
+  display: block;
+  width: 20px;
+  height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bg-raised);
+}
+
+.ds-space-demo__gap {
+  display: block;
+  height: 32px;
+  background: var(--accent, #5e6ad2);
+  opacity: 0.35;
+}
+
+.ds-pad-demo {
+  display: block;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
 .ds-shadow-demo {
   display: flex;
   align-items: center;
