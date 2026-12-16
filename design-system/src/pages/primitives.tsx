@@ -8,6 +8,8 @@ import {
   Card,
   Checkbox,
   Dropdown,
+  RichText,
+  type RichValue,
   Pressable,
   IconButton,
   Input,
@@ -471,4 +473,18 @@ export function PressablePage() {
       </Example>
     </>
   )
+}
+
+export function RichTextPage() {
+  const [value, setValue] = useState<RichValue>({text: 'Warm wishes for the holidays'})
+  return <>
+    <PageHeader title="Rich text" lead="Edit text in place. Select words to format them, or use the formatting controls without a selection to style the whole text block." />
+    <Example title="Inline editing" code={code('RichText', `<RichText label="Greeting" value={value} onChange={setValue}>
+  {(editor, formatting) => <div>{formatting}{editor}</div>}
+</RichText>`)}>
+      <RichText label="Greeting" value={value} onChange={setValue}>
+        {(editor, formatting) => <div><div style={{marginBottom: 12}}>{formatting}</div>{editor}</div>}
+      </RichText>
+    </Example>
+  </>
 }
