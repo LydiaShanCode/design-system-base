@@ -2,11 +2,18 @@
 .ds-family.quiet-name {
   display: none;
 }
-.ds-sidebar .b-brand-picker {
-  margin: 10px 0 0;
+.ds-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
+  gap: 4px;
 }
-.ds-sidebar .b-brand-picker .b-dropdown {
-  max-width: none;
+.ds-heading .ds-brandlink {
+  padding: 0 0 0 4px;
+}
+.ds-heading .b-button {
+  color: var(--text-secondary);
 }
 .ds-app :is(.ds-main, .ds-sidebar, .ds-tile, .ds-nav__link) {
   transition:
@@ -124,15 +131,10 @@
     position: relative;
     z-index: 3;
   }
-  .ds-brandlink {
-    display: none;
-    gap: 0;
-  }
-  .ds-sidebar .b-brand-picker {
-    margin: 0;
+  .ds-heading {
+    justify-content: flex-start;
     flex: 1;
-    min-width: 0;
-    margin-right: 10px;
+    gap: 8px;
   }
   .ds-sidebar .ds-browse {
     display: inline-flex;

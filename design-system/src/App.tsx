@@ -1,6 +1,6 @@
-import { ArrowLeft, ArrowRight, Github, Search } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, Github, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Button, Input, Kbd, Tabs, BrandSwitcher, brands, useBrand } from 'design-system-base'
+import { Button, Input, Kbd, Tabs, Menu, MenuItem, type BrandName, brands, useBrand } from 'design-system-base'
 import { groupsForBrand } from './nav'
 import { Intro } from './pages/Intro'
 import { useTheme, type ThemePref } from './theme'
@@ -75,11 +75,33 @@ export function App() {
   return (
     <div className="ds-app">
       <aside className="ds-sidebar" data-expanded={expanded}>
-        <a href="#/" className="ds-brandlink" onClick={() => expand(false)}>
-          {choice.brand === 'base' ? 'Design system' : <span className="ql-editorial ql-deboss">{name}</span>}
-        </a>
-
-        <BrandSwitcher {...choice} hideLabel />
+        <div className="ds-heading">
+          <a href="#/" className="ds-brandlink" onClick={() => expand(false)}>Design system</a>
+          <Menu
+            label="Brand"
+            align="end"
+            width={172}
+            trigger={
+              <Button variant="ghost" size="sm" aria-label={`Brand: ${name}`} trailing={<ChevronDown size={14} />}>
+                {name}
+              </Button>
+            }
+          >
+            {(Object.keys(brands) as BrandName[]).map(key => (
+              <MenuItem
+                key={key}
+                role="menuitemradio"
+                tabIndex={-1}
+                aria-checked={choice.brand === key}
+                active={choice.brand === key}
+                checked={choice.brand === key}
+                onSelect={() => choice.setBrand(key)}
+              >
+                {brands[key]}
+              </MenuItem>
+            ))}
+          </Menu>
+        </div>
         <Button variant="ghost" className="ds-browse" aria-expanded={expanded} onClick={() => expand(!expanded)}>
           {expanded ? 'Close' : 'Menu'}
         </Button>
