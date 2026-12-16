@@ -1,3 +1,4 @@
+import { SliderPage } from './pages/Slider'
 import {Materials} from './pages/Materials'
 import type { ComponentType } from 'react'
 import { CheckMotion, MenuMotion, PressMotion, ToggleMotion, TooltipMotion } from './pages/animations'
@@ -76,6 +77,7 @@ export const GROUPS: Group[] = [
       { slug: 'priority-icon', title: 'Priority icon', Component: PriorityPage },
       { slug: 'rich-text', title: 'Rich text', Component: RichTextPage },
       { slug: 'status-icon', title: 'Status icon', Component: StatusPage },
+      { slug: 'slider', title: 'Slider', Component: SliderPage },
       { slug: 'switch', title: 'Switch', Component: SwitchPage },
       { slug: 'tabs', title: 'Tabs', Component: TabsPage },
       { slug: 'tooltip', title: 'Tooltip', Component: TooltipPage },
