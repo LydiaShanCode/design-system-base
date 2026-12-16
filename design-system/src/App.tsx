@@ -79,7 +79,7 @@ export function App() {
           {choice.brand === 'base' ? 'Design system' : <span className="ql-editorial ql-deboss">{name}</span>}
         </a>
 
-        <BrandSwitcher {...choice} />
+        <BrandSwitcher {...choice} hideLabel />
         <button className="ds-browse" aria-expanded={expanded} onClick={() => expand(!expanded)}>
           {expanded ? 'Close' : 'Menu'}
         </button>

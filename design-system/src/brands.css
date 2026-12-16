@@ -3,10 +3,11 @@
   display: none;
 }
 .ds-sidebar .b-brand-picker {
-  margin: 12px 6px 0;
+  margin: 10px 0 0;
 }
+.ds-sidebar .b-brand-picker__field,
 .ds-sidebar .b-brand-picker select {
-  width: 142px;
+  width: 100%;
 }
 .ds-app :is(.ds-main, .ds-sidebar, .ds-tile, .ds-nav__link) {
   transition:
@@ -130,6 +131,9 @@
   }
   .ds-sidebar .b-brand-picker {
     margin: 0;
+    flex: 1;
+    min-width: 0;
+    margin-right: 10px;
   }
   .ds-browse {
     display: block;
