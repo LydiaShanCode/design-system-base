@@ -135,7 +135,7 @@ export function App() {
               { value: 'dark', label: 'Dark' },
             ]}
           />
-          <a className="ds-open" aria-label="View Base on GitHub" title="View Base on GitHub" href={REPO} target="_blank" rel="noreferrer">
+          <a className="ds-open" aria-label="Open GitHub" title="Open GitHub" href={REPO} target="_blank" rel="noreferrer">
             <Github size={16} strokeWidth={1.75} />
           </a>
         </div>
