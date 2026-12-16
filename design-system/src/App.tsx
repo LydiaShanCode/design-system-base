@@ -1,8 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Input, Kbd, Tabs, BrandSwitcher, brands, useBrand } from 'design-system-base'
-import { Mark } from './docs/Mark'
-import { GROUPS, PAGES } from './nav'
+import { groupsForBrand } from './nav'
 import { Intro } from './pages/Intro'
 import { useTheme, type ThemePref } from './theme'
 
@@ -46,22 +45,28 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const available = useMemo(() => groupsForBrand(choice.brand), [choice.brand])
+  const pages = available.flatMap(group => group.pages)
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase()
-    if (!q) return GROUPS
-    return GROUPS.map((g) => ({ ...g, pages: g.pages.filter((p) => p.title.toLowerCase().includes(q)) })).filter(
+    if (!q) return available
+    return available.map((g) => ({ ...g, pages: g.pages.filter((p) => p.title.toLowerCase().includes(q)) })).filter(
       (g) => g.pages.length,
     )
-  }, [query])
+  }, [query, available])
 
   const index = Math.max(
     0,
-    PAGES.findIndex((p) => p.slug === slug),
+    pages.findIndex((p) => p.slug === slug),
   )
-  const page = PAGES[index]
-  const prev = PAGES[index - 1]
-  const next = PAGES[index + 1]
+  const page = pages[index]
+  const prev = pages[index - 1]
+  const next = pages[index + 1]
   const Page = page.Component
+
+  useEffect(() => {
+    if (page.slug !== slug) window.location.replace('#/')
+  }, [slug, page.slug])
 
   useEffect(() => {
     document.title = page.slug ? `${page.title} · ${name}` : `${name} design system`
@@ -71,8 +76,7 @@ export function App() {
     <div className="ds-app">
       <aside className="ds-sidebar" data-expanded={expanded}>
         <a href="#/" className="ds-brandlink" onClick={() => expand(false)}>
-          <Mark size={18} />
-          <span>{name}</span>
+          {choice.brand === 'base' ? 'Design system' : <span className="ql-editorial ql-deboss">{name}</span>}
         </a>
 
         <BrandSwitcher {...choice} />

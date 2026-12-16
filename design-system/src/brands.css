@@ -1,11 +1,6 @@
 .ds-browse,
-.quiet-name,
-.ds-family.quiet-name,
-[data-brand='quiet-luxury'] .base-name {
+.ds-family.quiet-name {
   display: none;
-}
-[data-brand='quiet-luxury'] .quiet-name {
-  display: inline;
 }
 .ds-sidebar .b-brand-picker {
   margin: 12px 6px 0;

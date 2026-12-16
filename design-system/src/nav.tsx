@@ -1,7 +1,7 @@
 import {Materials} from './pages/Materials'
 import type { ComponentType } from 'react'
 import { CheckMotion, MenuMotion, PressMotion, ToggleMotion, TooltipMotion } from './pages/animations'
-import { Brand, Colors, Radius, Shadows } from './pages/foundations'
+import { Colors, Radius, Shadows } from './pages/foundations'
 import {
   AvatarPage,
   BadgePage,
@@ -29,8 +29,7 @@ export const GROUPS: Group[] = [
   {
     title: 'Foundations',
     pages: [
-      { slug: 'brand', title: 'Brand', Component: Brand },
-      { slug: 'quiet-luxury', title: 'Quiet Luxury', Component: Materials },
+      { slug: 'quiet-luxury', title: 'Brand & materials', Component: Materials },
       { slug: 'colors', title: 'Colors', Component: Colors },
       { slug: 'radius', title: 'Radius', Component: Radius },
       { slug: 'shadows', title: 'Shadows', Component: Shadows },
@@ -78,4 +77,9 @@ export const GROUPS: Group[] = [
   },
 ]
 
-export const PAGES = GROUPS.flatMap((g) => g.pages)
+export function groupsForBrand(brand: string) {
+  return GROUPS.map(group => ({
+    ...group,
+    pages: group.pages.filter(page => page.Component !== Materials || brand === 'quiet-luxury'),
+  }))
+}

@@ -1,28 +1,5 @@
 import { Card } from 'design-system-base'
-import { Mark } from '../docs/Mark'
 import { PageHeader, SectionTitle, Swatch, SwatchGrid } from '../docs/ui'
-
-export function Brand() {
-  return (
-    <>
-      <PageHeader title="Brand" />
-      <div className="ds-brand">
-        <div className="ds-brand__tile" data-ground="surface">
-          <Mark size={56} />
-        </div>
-        <div className="ds-brand__tile" data-ground="inverse">
-          <Mark size={56} />
-        </div>
-        <div className="ds-brand__tile ds-brand__tile--wide" data-ground="surface">
-          <span className="ds-wordmark ql-deboss">
-            <Mark size={32} />
-            <span className="base-name">Base</span><span className="quiet-name">Quiet Luxury</span>
-          </span>
-        </div>
-      </div>
-    </>
-  )
-}
 
 const COLORS: { group: string; tokens: [string, string][] }[] = [
   {

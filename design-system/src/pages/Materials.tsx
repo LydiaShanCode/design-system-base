@@ -18,7 +18,7 @@ export function Materials() {
         title="Quiet Luxury"
         lead="A warm, tactile brand for Base. Reserve the faint pressed finish for marks and ornaments. Keep labels and actions in high contrast."
       />
-      <section data-brand="quiet-luxury" className="ql-sheet">
+      <section className="ql-sheet">
         <div className="ql-proof ql-grain">
           <span className="ql-editorial ql-deboss">Quiet Luxury</span>
         </div>
