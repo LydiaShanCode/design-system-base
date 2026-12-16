@@ -1,3 +1,4 @@
+import {Materials} from './pages/Materials'
 import type { ComponentType } from 'react'
 import { CheckMotion, MenuMotion, PressMotion, ToggleMotion, TooltipMotion } from './pages/animations'
 import { Brand, Colors, Radius, Shadows } from './pages/foundations'
@@ -29,6 +30,7 @@ export const GROUPS: Group[] = [
     title: 'Foundations',
     pages: [
       { slug: 'brand', title: 'Brand', Component: Brand },
+      { slug: 'quiet-luxury', title: 'Quiet Luxury', Component: Materials },
       { slug: 'colors', title: 'Colors', Component: Colors },
       { slug: 'radius', title: 'Radius', Component: Radius },
       { slug: 'shadows', title: 'Shadows', Component: Shadows },

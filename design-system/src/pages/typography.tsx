@@ -5,6 +5,12 @@ export function FontFamilies() {
     <>
       <PageHeader title="Font families" />
       <div className="ds-families">
+        <div className="ds-family quiet-name">
+          <span className="ds-family__glyph ql-editorial">Aa</span>
+          <span className="ds-family__name">Editorial serif</span>
+          <span className="ds-family__token">--font-editorial · 400</span>
+          <span className="ds-family__set ql-editorial">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz 0123456789</span>
+        </div>
         <div className="ds-family">
           <span className="ds-family__glyph" style={{ fontFamily: 'var(--font-sans)' }}>
             Aa

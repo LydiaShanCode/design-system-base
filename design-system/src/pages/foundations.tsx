@@ -14,9 +14,9 @@ export function Brand() {
           <Mark size={56} />
         </div>
         <div className="ds-brand__tile ds-brand__tile--wide" data-ground="surface">
-          <span className="ds-wordmark">
+          <span className="ds-wordmark ql-deboss">
             <Mark size={32} />
-            Base
+            <span className="base-name">Base</span><span className="quiet-name">Quiet Luxury</span>
           </span>
         </div>
       </div>

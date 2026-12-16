@@ -16,3 +16,18 @@ import { Button } from 'design-system-base'
 
 <Button variant="primary">Create issue</Button>
 ```
+
+## Brands
+
+Base remains the default. Use `data-brand="quiet-luxury"` on the document root for the tonal palette, softer elevations and inset controls. Use `data-theme="dark"` independently. The selector writes only the brand preference to local storage.
+
+```tsx
+import { BrandSwitcher, useBrand } from 'design-system-base'
+
+function Preferences() {
+  const choice = useBrand('studio-brand', 'quiet-luxury')
+  return <BrandSwitcher {...choice} />
+}
+```
+
+See [Quiet Luxury](http://localhost:5190/#/quiet-luxury) for live comparisons, colors and material classes. Use `.ql-deboss` and `.ql-emboss` for decorative marks, `.ql-editorial` for display typography, and `.ql-recess`, `.ql-elevate` and `.ql-grain` for surfaces. Keep functional labels in the semantic text colors.

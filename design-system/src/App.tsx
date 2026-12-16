@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Input, Kbd, Tabs } from 'design-system-base'
+import { Input, Kbd, Tabs, BrandSwitcher, brands, useBrand } from 'design-system-base'
 import { Mark } from './docs/Mark'
 import { GROUPS, PAGES } from './nav'
 import { Intro } from './pages/Intro'
@@ -24,6 +24,9 @@ function useRoute() {
 
 export function App() {
   const slug = useRoute()
+  const choice = useBrand()
+  const name = brands[choice.brand]
+  const [expanded, expand] = useState(false)
   const { pref, setPref, resolved } = useTheme()
   const [query, setQuery] = useState('')
   const search = useRef<HTMLInputElement>(null)
@@ -32,8 +35,11 @@ export function App() {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        search.current?.focus()
-        search.current?.select()
+        if (matchMedia('(max-width: 959px)').matches) expand(true)
+        requestAnimationFrame(() => {
+          search.current?.focus()
+          search.current?.select()
+        })
       }
     }
     window.addEventListener('keydown', onKey)
@@ -43,27 +49,36 @@ export function App() {
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return GROUPS
-    return GROUPS.map((g) => ({ ...g, pages: g.pages.filter((p) => p.title.toLowerCase().includes(q)) })).filter((g) => g.pages.length)
+    return GROUPS.map((g) => ({ ...g, pages: g.pages.filter((p) => p.title.toLowerCase().includes(q)) })).filter(
+      (g) => g.pages.length,
+    )
   }, [query])
 
-  const index = Math.max(0, PAGES.findIndex((p) => p.slug === slug))
+  const index = Math.max(
+    0,
+    PAGES.findIndex((p) => p.slug === slug),
+  )
   const page = PAGES[index]
   const prev = PAGES[index - 1]
   const next = PAGES[index + 1]
   const Page = page.Component
 
   useEffect(() => {
-    document.title = page.slug ? `${page.title} · Base` : 'Base design system'
-  }, [page])
+    document.title = page.slug ? `${page.title} · ${name}` : `${name} design system`
+  }, [page, name])
 
   return (
     <div className="ds-app">
-      <aside className="ds-sidebar">
-        <a href="#/" className="ds-brandlink">
+      <aside className="ds-sidebar" data-expanded={expanded}>
+        <a href="#/" className="ds-brandlink" onClick={() => expand(false)}>
           <Mark size={18} />
-          <span>Base</span>
+          <span>{name}</span>
         </a>
 
+        <BrandSwitcher {...choice} />
+        <button className="ds-browse" aria-expanded={expanded} onClick={() => expand(!expanded)}>
+          {expanded ? 'Close' : 'Menu'}
+        </button>
         <div className="ds-search">
           <Input
             ref={search}
@@ -91,7 +106,13 @@ export function App() {
             <div key={g.title} className="ds-nav__group">
               {g.title !== 'Introduction' && <div className="ds-nav__title">{g.title}</div>}
               {g.pages.map((p) => (
-                <a key={p.slug} href={`#/${p.slug}`} className="ds-nav__link" data-active={p.slug === page.slug || undefined}>
+                <a
+                  key={p.slug}
+                  href={`#/${p.slug}`}
+                  onClick={() => expand(false)}
+                  className="ds-nav__link"
+                  data-active={p.slug === page.slug || undefined}
+                >
                   {p.title}
                 </a>
               ))}
@@ -119,7 +140,7 @@ export function App() {
 
       <main className="ds-main">
         <div className="ds-page" data-wide={!Page || undefined}>
-          {Page ? <Page /> : <Intro theme={resolved} />}
+          {Page ? <Page /> : <Intro theme={resolved} name={name} />}
           {Page && (
             <footer className="ds-pager">
               {prev ? (

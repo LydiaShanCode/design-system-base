@@ -81,7 +81,7 @@ async function toggle(a: Act<{ on: boolean }>) {
   await a.wait(900)
 }
 
-export function Intro({ theme }: { theme: Resolved }) {
+export function Intro({ theme,name }: { theme: Resolved;name:string }) {
   return (
     <div className="ds-bento">
       <Tile w={WIDE} span={2} theme={theme}>
@@ -126,8 +126,8 @@ export function Intro({ theme }: { theme: Resolved }) {
         )}
       </Tile>
 
-      <div className="ds-tile ds-tile--name" data-span={2}>
-        <span className="ds-tile__name">Base</span>
+      <div className="ds-tile ds-tile--name ql-grain" data-span={2}>
+        <span className="ds-tile__name ql-editorial ql-deboss">{name}</span>
       </div>
 
       <Tile w={COL} theme={theme} initial={{ on: false }} script={toggle}>
