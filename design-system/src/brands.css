@@ -146,15 +146,17 @@
     position: absolute;
     inset: 0;
     height: 100%;
-    align-content: flex-start;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
   }
   .ds-sidebar :is(.ds-nav, .ds-search, .ds-sidebar__foot) {
-    flex: auto;
+    grid-column: 1 / -1;
     width: 100%;
   }
   .ds-sidebar .ds-nav {
-    height: calc(100% - 210px);
-    flex: 1 1 100%;
+    height: 100%;
+    width: auto;
   }
   .ds-main {
     margin: 0 6px 6px;
