@@ -7,6 +7,8 @@ import {
   Button,
   Card,
   Checkbox,
+  Dropdown,
+  Pressable,
   IconButton,
   Input,
   Kbd,
@@ -430,6 +432,42 @@ export function TooltipPage() {
             <Link2 />
           </IconButton>
         </Tooltip>
+      </Example>
+    </>
+  )
+}
+
+export function DropdownPage() {
+  const [value, setValue] = useState('weekly')
+  const options = { daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly' }
+  return (
+    <>
+      <PageHeader title="Dropdown" lead="Choose one option from a Menu. The field displays the selection and a checkmark identifies it in the menu." />
+      <Example title="Frequency" code={code('Dropdown', `const [value, setValue] = useState('weekly')
+const options = { daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly' }
+
+<Dropdown label="Frequency" options={options} value={value} onChange={setValue} />`)}>
+        <div style={{ width: 220 }}>
+          <Dropdown label="Frequency" options={options} value={value} onChange={setValue} />
+        </div>
+      </Example>
+    </>
+  )
+}
+
+export function PressablePage() {
+  const [selected, setSelected] = useState(false)
+  return (
+    <>
+      <PageHeader title="Pressable" lead="Use for custom interactive surfaces such as a color swatch. Use Button for standard actions." />
+      <Example title="Toggle a sample" code={code('Pressable, Badge', `const [selected, setSelected] = useState(false)
+
+<Pressable aria-pressed={selected} onClick={() => setSelected(!selected)}>
+  <Badge>{selected ? 'Selected' : 'Select'}</Badge>
+</Pressable>`)}>
+        <Pressable aria-pressed={selected} onClick={() => setSelected(!selected)}>
+          <Badge>{selected ? 'Selected' : 'Select'}</Badge>
+        </Pressable>
       </Example>
     </>
   )

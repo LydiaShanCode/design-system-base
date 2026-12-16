@@ -6,6 +6,7 @@
   "description": "Base: a calm, keyboard-first design system with Linear's look. Tokens and React primitives in src/, docs in design-system/.",
   "main": "src/index.ts",
   "scripts": {
+    "prebuild": "node scripts/check-docs.mjs",
     "dev": "vite design-system",
     "build": "tsc --noEmit -p design-system && vite build design-system",
     "preview": "vite preview design-system",

@@ -1,6 +1,6 @@
 import { Check, ChevronRight, Copy } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { Badge } from 'design-system-base'
+import { Badge, Button, Pressable } from 'design-system-base'
 
 export function useCopy() {
   const [copied, setCopied] = useState<string | null>(null)
@@ -36,15 +36,13 @@ export function Example({ title, code, children, align = 'center', stack }: { ti
           {children}
         </div>
         <div className="ds-example__bar">
-          <button type="button" className="ds-disclose" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-            <ChevronRight size={14} strokeWidth={1.75} className="ds-disclose__chev" data-open={open || undefined} />
+          <Button variant="ghost" size="sm" icon={<ChevronRight size={14} strokeWidth={1.75} className="ds-disclose__chev" data-open={open || undefined} />} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             Show code
-          </button>
+          </Button>
           {open && (
-            <button type="button" className="ds-copy" onClick={() => copy(code)}>
-              {copied === code ? <Check size={14} strokeWidth={1.75} /> : <Copy size={14} strokeWidth={1.75} />}
+            <Button variant="ghost" size="sm" onClick={() => copy(code)} icon={copied === code ? <Check /> : <Copy />}>
               {copied === code ? 'Copied' : 'Copy'}
-            </button>
+            </Button>
           )}
         </div>
         {open && (
@@ -64,7 +62,7 @@ export function SwatchGrid({ children }: { children: ReactNode }) {
 export function Swatch({ token, name, children, value }: { token: string; name: string; value?: string; children?: ReactNode }) {
   const { copied, copy } = useCopy()
   return (
-    <button type="button" className="ds-swatch" onClick={() => copy(token)} title={`Copy ${token}`}>
+    <Pressable className="ds-swatch" onClick={() => copy(token)} title={`Copy ${token}`}>
       <span className="ds-swatch__value">{children ?? <span className="ds-swatch__fill" style={{ background: `var(${token})` }} />}</span>
       <span className="ds-swatch__meta">
         <span className="ds-swatch__name">
@@ -74,7 +72,7 @@ export function Swatch({ token, name, children, value }: { token: string; name: 
         <span className="ds-swatch__token">{token}</span>
         {value && <span className="ds-swatch__raw">{value}</span>}
       </span>
-    </button>
+    </Pressable>
   )
 }
 
@@ -94,7 +92,7 @@ export function Specs({ rows }: { rows: [string, ReactNode][] }) {
 export function TypeRow({ label, token, meta, children }: { label: string; token: string; meta: string; children: ReactNode }) {
   const { copied, copy } = useCopy()
   return (
-    <button type="button" className="ds-type-row" onClick={() => copy(token)}>
+    <Pressable className="ds-type-row" onClick={() => copy(token)}>
       <span className="ds-type-row__meta">
         <span className="ds-type-row__label">
           {label}
@@ -104,6 +102,6 @@ export function TypeRow({ label, token, meta, children }: { label: string; token
         <span className="ds-type-row__size">{meta}</span>
       </span>
       <span className="ds-type-row__specimen">{children}</span>
-    </button>
+    </Pressable>
   )
 }

@@ -1,13 +1,12 @@
-.ds-browse,
+.ds-sidebar .ds-browse,
 .ds-family.quiet-name {
   display: none;
 }
 .ds-sidebar .b-brand-picker {
   margin: 10px 0 0;
 }
-.ds-sidebar .b-brand-picker__field,
-.ds-sidebar .b-brand-picker select {
-  width: 100%;
+.ds-sidebar .b-brand-picker .b-dropdown {
+  max-width: none;
 }
 .ds-app :is(.ds-main, .ds-sidebar, .ds-tile, .ds-nav__link) {
   transition:
@@ -126,7 +125,7 @@
     z-index: 3;
   }
   .ds-brandlink {
-    font-size: 0;
+    display: none;
     gap: 0;
   }
   .ds-sidebar .b-brand-picker {
@@ -135,13 +134,8 @@
     min-width: 0;
     margin-right: 10px;
   }
-  .ds-browse {
-    display: block;
-    border: 0;
-    background: transparent;
-    color: var(--text-primary);
-    font: var(--text-small);
-    padding: 7px;
+  .ds-sidebar .ds-browse {
+    display: inline-flex;
   }
   .ds-sidebar[data-expanded='false'] :is(.ds-nav, .ds-search, .ds-sidebar__foot) {
     display: none;
@@ -151,7 +145,7 @@
     inset: 0;
     height: 100%;
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
   }
   .ds-sidebar :is(.ds-nav, .ds-search, .ds-sidebar__foot) {

@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, Github, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Input, Kbd, Tabs, BrandSwitcher, brands, useBrand } from 'design-system-base'
+import { Button, Input, Kbd, Tabs, BrandSwitcher, brands, useBrand } from 'design-system-base'
 import { groupsForBrand } from './nav'
 import { Intro } from './pages/Intro'
 import { useTheme, type ThemePref } from './theme'
@@ -80,9 +80,9 @@ export function App() {
         </a>
 
         <BrandSwitcher {...choice} hideLabel />
-        <button className="ds-browse" aria-expanded={expanded} onClick={() => expand(!expanded)}>
+        <Button variant="ghost" className="ds-browse" aria-expanded={expanded} onClick={() => expand(!expanded)}>
           {expanded ? 'Close' : 'Menu'}
-        </button>
+        </Button>
         <div className="ds-search">
           <Input
             ref={search}
