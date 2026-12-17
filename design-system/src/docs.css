@@ -929,3 +929,478 @@ body {
   left: 50%;
   transform: translateX(-50%);
 }
+
+/* ---- Skills: list is a 12px card, rows inset 16px; files render as quiet prose ---- */
+
+.ds-skills {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.ds-skill {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  padding: 14px 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.ds-skill + .ds-skill {
+  border-top: 1px solid var(--border-faint);
+}
+
+.ds-skill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ds-skill__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--text-regular);
+  font-weight: var(--weight-medium);
+}
+
+.ds-skill__desc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font: var(--text-small);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-skill:hover {
+    background: var(--bg-hover);
+  }
+}
+
+@media (max-width: 640px) {
+  .ds-skill {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+.ds-skill-install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-canvas);
+  font: var(--code-small);
+}
+
+.ds-skill-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: -12px 0 28px;
+  color: var(--text-primary);
+  font: var(--text-small);
+}
+
+.ds-skill-meta > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ds-skill-meta__key {
+  color: var(--text-tertiary);
+  font: var(--text-mini);
+  font-weight: var(--weight-medium);
+}
+
+.ds-skill-meta code {
+  font: var(--code-small);
+}
+
+.ds-skill-files {
+  max-width: 280px;
+  margin-bottom: 24px;
+}
+
+.ds-skill-files:has(.b-tabs) {
+  max-width: none;
+}
+
+.ds-skill-doc {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-default);
+}
+
+/* Markdown */
+
+.ds-md {
+  color: var(--text-secondary);
+  font: var(--text-regular);
+  overflow-wrap: break-word;
+}
+
+.ds-md > :first-child {
+  margin-top: 0;
+}
+
+.ds-md h2,
+.ds-md h3,
+.ds-md h4,
+.ds-md h5,
+.ds-md h6 {
+  margin: 32px 0 10px;
+  color: var(--text-primary);
+}
+
+.ds-md h2 {
+  font: var(--title-3);
+  letter-spacing: -0.012em;
+}
+
+.ds-md h3 {
+  font: var(--title-4);
+  letter-spacing: -0.008em;
+}
+
+.ds-md h4,
+.ds-md h5,
+.ds-md h6 {
+  margin-top: 24px;
+  font: var(--text-regular);
+  font-weight: var(--weight-semibold, 590);
+}
+
+.ds-md p {
+  margin: 0 0 12px;
+}
+
+.ds-md strong {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+.ds-md a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 2px;
+}
+
+.ds-md :not(pre) > code,
+.ds-md__ref {
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-well);
+  color: var(--text-primary);
+  font: var(--code-small);
+}
+
+.ds-md ul,
+.ds-md ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+
+.ds-md li + li {
+  margin-top: 4px;
+}
+
+.ds-md li > p {
+  margin: 0;
+}
+
+.ds-md li > p + *,
+.ds-md li > ul,
+.ds-md li > ol {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.ds-md blockquote {
+  margin: 0 0 12px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--border-strong);
+}
+
+.ds-md blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.ds-md hr {
+  margin: 28px 0;
+  border: 0;
+  border-top: 1px solid var(--border-default);
+}
+
+.ds-md__code {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--border-faint);
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font: var(--code-small);
+  white-space: pre;
+}
+
+.ds-md__table {
+  margin: 0 0 16px;
+  overflow-x: auto;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.ds-md table {
+  width: 100%;
+  border-collapse: collapse;
+  font: var(--text-small);
+}
+
+.ds-md th,
+.ds-md td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ds-md th {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+.ds-md tr + tr td,
+.ds-md tbody tr:first-child td {
+  border-top: 1px solid var(--border-faint);
+}
+
+/* ---- Skill folders: files peek out of a frosted front and fan up on hover ---- */
+
+.ds-folders + .ds-block {
+  margin-top: 56px;
+}
+
+.ds-folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 48px 32px;
+  padding-top: 64px;
+}
+
+.ds-folder {
+  --peek: 30px;
+  --front-height: 140px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tint: radial-gradient(120% 90% at 15% 10%, #e9d9f2 0%, transparent 60%), radial-gradient(100% 100% at 85% 90%, #9fb4e8 0%, transparent 65%), linear-gradient(135deg, #d9def5, #b9c6ee);
+  position: relative;
+  height: calc(var(--files) * var(--peek) + var(--front-height));
+}
+
+.ds-folder[data-tint='peach'] {
+  --tint: radial-gradient(120% 90% at 20% 10%, #fbe3d6 0%, transparent 60%), radial-gradient(100% 100% at 85% 90%, #e9a48e 0%, transparent 65%), linear-gradient(135deg, #f6d9cc, #ecb9a6);
+}
+
+.ds-folder[data-tint='mint'] {
+  --tint: radial-gradient(120% 90% at 20% 10%, #e7f4df 0%, transparent 60%), radial-gradient(100% 100% at 85% 90%, #9fd3c0 0%, transparent 65%), linear-gradient(135deg, #d9eedf, #b5dccb);
+}
+
+.ds-folder[data-tint='sky'] {
+  --tint: radial-gradient(120% 90% at 20% 10%, #e3f0f8 0%, transparent 60%), radial-gradient(100% 100% at 85% 90%, #9cc4e4 0%, transparent 65%), linear-gradient(135deg, #d6e6f3, #b3cfe8);
+}
+
+/* The folder's back panel, seen between the files and the front */
+.ds-folder::before {
+  position: absolute;
+  inset: calc(var(--files) * var(--peek) - 20px) 6px 10px;
+  border-radius: var(--radius-lg);
+  background: var(--grain), var(--tint);
+  background-blend-mode: overlay, normal;
+  content: '';
+  opacity: 0.35;
+}
+
+.ds-folder__files {
+  position: absolute;
+  inset: 0 18px auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-folder__file {
+  --tilt: 3deg;
+  --nudge: 5px;
+  position: absolute;
+  top: calc(var(--i) * var(--peek));
+  right: 0;
+  left: 0;
+  z-index: calc(var(--i) + 1);
+  height: calc(var(--front-height) - 30px);
+  transform-origin: 50% 100%;
+  transition:
+    translate 400ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    rotate 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ds-folder__file:nth-last-child(2n) {
+  --tilt: -4deg;
+  --nudge: -6px;
+}
+
+.ds-folder__file:nth-last-child(3) {
+  --tilt: 6deg;
+  --nudge: 9px;
+}
+
+.ds-folder__file:nth-last-child(4) {
+  --tilt: -2.5deg;
+  --nudge: -4px;
+}
+
+.ds-file {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: 0 -2px 8px rgb(0 0 0 / 6%);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.ds-file__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-editorial, 'Iowan Old Style', Baskerville, Georgia, serif);
+  font-size: 13px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-file__tag {
+  padding: 1px 4px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ds-file__source {
+  flex: 0 0 auto;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.6;
+}
+
+.ds-file:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ds-folder:focus-within .ds-folder__file {
+  translate: var(--nudge) calc(var(--from-front) * -12px - 14px);
+  rotate: var(--tilt);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-folder:hover .ds-folder__file {
+    translate: var(--nudge) calc(var(--from-front) * -12px - 14px);
+    rotate: var(--tilt);
+  }
+
+  .ds-file:hover {
+    background: var(--bg-raised);
+    box-shadow: 0 -4px 14px rgb(0 0 0 / 12%);
+  }
+}
+
+@media (hover: none) {
+  .ds-folder .ds-folder__file {
+    translate: 0 calc(var(--from-front) * -6px - 4px);
+    rotate: calc(var(--tilt) * 0.4);
+  }
+}
+
+.ds-folder__front {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  height: var(--front-height);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 60%),
+    0 14px 28px -12px rgb(0 0 0 / 22%);
+  pointer-events: none;
+  backdrop-filter: blur(3px) saturate(1.2);
+}
+
+.ds-folder__front::before {
+  position: absolute;
+  inset: 0;
+  background: var(--grain), var(--tint);
+  background-blend-mode: overlay, normal;
+  content: '';
+  opacity: 0.88;
+}
+
+.ds-folder__name,
+.ds-folder__count {
+  position: relative;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+.ds-folder__name {
+  margin: 0;
+  color: rgb(14 15 12 / 78%);
+  font-family: var(--font-editorial, 'Iowan Old Style', Baskerville, Georgia, serif);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.ds-folder__count {
+  color: rgb(14 15 12 / 52%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-folder__file {
+    transition: none;
+  }
+}

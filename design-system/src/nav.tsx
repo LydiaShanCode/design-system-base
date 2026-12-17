@@ -23,6 +23,7 @@ import {
   TabsPage,
   TooltipPage,
 } from './pages/primitives'
+import { SKILL_PAGES, SkillsOverview } from './pages/skills'
 import { Caption, Code, FontFamilies, Headings, Text } from './pages/typography'
 
 export type Page = { slug: string; title: string; Component?: ComponentType }
@@ -82,6 +83,10 @@ export const GROUPS: Group[] = [
       { slug: 'tabs', title: 'Tabs', Component: TabsPage },
       { slug: 'tooltip', title: 'Tooltip', Component: TooltipPage },
     ],
+  },
+  {
+    title: 'Skills',
+    pages: [{ slug: 'skills', title: 'Overview', Component: SkillsOverview }, ...SKILL_PAGES],
   },
 ]
 

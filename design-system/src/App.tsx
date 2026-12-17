@@ -50,9 +50,15 @@ export function App() {
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return available
-    return available.map((g) => ({ ...g, pages: g.pages.filter((p) => p.title.toLowerCase().includes(q)) })).filter(
-      (g) => g.pages.length,
-    )
+    return available
+      .map((group) => {
+        if (group.title.toLowerCase().includes(q)) return group
+        const pages = group.pages.filter(({ title, slug }) =>
+          [title, slug.replace(/[-/]/g, ' ')].some((text) => text.toLowerCase().includes(q)),
+        )
+        return { ...group, pages }
+      })
+      .filter((group) => group.pages.length)
   }, [query, available])
 
   const index = Math.max(
@@ -137,6 +143,7 @@ export function App() {
                   href={`#/${p.slug}`}
                   onClick={() => expand(false)}
                   className="ds-nav__link"
+                  aria-current={p.slug === page.slug ? 'page' : undefined}
                   data-active={p.slug === page.slug || undefined}
                 >
                   {p.title}
