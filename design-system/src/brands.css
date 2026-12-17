@@ -187,3 +187,21 @@
     transition: none;
   }
 }
+
+@scope ([data-brand='quiet-luxury']) to ([data-brand='base']) {
+  :scope :is(.ds-sidebar, .ds-main, .ds-nav__link[data-active], .ds-example__frame,
+    .ds-example__preview, .ds-code, .ds-swatch, .ds-radius-demo, .ds-nested__parent,
+    .ds-nested__child, .ds-brand__tile, .ds-motion__stage, .ds-tile, .it-issues,
+    .it-issue[data-focus], .it-settings, .ds-skills, .ds-skill__desc, .ds-skill-install,
+    .ds-md__ref, .ds-md__code, .ds-md th, .ds-file, .ds-sounds, .ql-sample),
+  section:scope, .ds-pair section {
+    background-image: var(--ql-stock);
+    background-size: 304px;
+  }
+  .ds-main, .ds-tile, .ds-example__frame, .ql-proof, section:scope, .ds-pair section {
+    box-shadow: var(--shadow-medium);
+  }
+  .ds-nav__link[data-active], .ds-code, .ql-sample {
+    box-shadow: var(--ql-inset);
+  }
+}
