@@ -4,7 +4,7 @@
   flex-direction: column;
   gap: 1px;
   padding: 4px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-raised);
   box-shadow: var(--shadow-medium);
   color: var(--text-primary);
@@ -18,7 +18,7 @@
   height: 32px;
   padding: 0 8px;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-primary);
   font: var(--text-small);

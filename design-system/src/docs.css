@@ -42,7 +42,7 @@ body {
   align-self: flex-start;
   height: 28px;
   padding: 0 8px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   color: var(--text-primary);
   font: var(--text-small);
   font-weight: var(--weight-semibold);
@@ -82,7 +82,7 @@ body {
   align-items: center;
   height: 28px;
   padding: 0 8px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   color: var(--text-secondary);
   font: var(--text-small);
   font-weight: var(--weight-medium);
@@ -126,9 +126,9 @@ body {
 
 .ds-sidebar__foot .b-tabs {
   flex: 1;
-  padding: 3px;
+  padding: 4px;
   background: var(--bg-well);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-surface);
 }
 
 .ds-sidebar__foot .b-tabs__tab {
@@ -146,7 +146,7 @@ body {
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   color: var(--text-secondary);
 }
 
@@ -163,7 +163,7 @@ body {
   height: calc(100% - 16px);
   margin: 8px 8px 8px 0;
   overflow-y: auto;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-surface);
   box-shadow: 0 0 0 1px var(--border-default), var(--shadow-low);
 }
@@ -239,7 +239,7 @@ body {
 
 .ds-example__frame {
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-surface);
 }
 
@@ -251,7 +251,7 @@ body {
   gap: 12px;
   min-height: 160px;
   padding: 32px;
-  border-radius: 11px 11px 0 0;
+  border-radius: calc(var(--radius-surface) - 1px) calc(var(--radius-surface) - 1px) 0 0;
   background: var(--bg-canvas);
 }
 
@@ -280,7 +280,7 @@ body {
   margin: 0 12px 12px;
   padding: 14px 16px;
   overflow-x: auto;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: var(--bg-canvas);
   color: var(--text-primary);
   font: var(--code-small);
@@ -301,7 +301,7 @@ body {
   gap: 12px;
   padding: 12px;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-surface);
   color: inherit;
   font: inherit;
@@ -328,7 +328,7 @@ body {
   justify-content: center;
   height: 72px;
   overflow: hidden;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: var(--bg-canvas);
 }
 
@@ -367,6 +367,41 @@ body {
   font: var(--text-mini);
 }
 
+.ds-radius-rules {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: var(--text-secondary);
+  font: var(--text-small);
+}
+
+.ds-radius-rules :is(th, td) {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-default);
+  vertical-align: top;
+}
+
+.ds-radius-rules :is(th, strong) {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+.ds-radius-rules :first-child:is(th, td) {
+  width: 76px;
+  text-align: center;
+}
+
+.ds-radius-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px auto;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .ds-radius-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .ds-radius-row > .b-input { grid-column: 1 / -1; }
+}
+
 .ds-radius-demo {
   width: 48px;
   height: 48px;
@@ -389,13 +424,15 @@ body {
 
 .ds-nested {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr));
   gap: 12px;
 }
 
 .ds-nested__parent {
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  display: grid;
+  box-shadow: inset 0 0 0 1px var(--border-default);
+  border-radius: var(--radius-surface);
   background: var(--bg-surface);
 }
 
@@ -423,7 +460,7 @@ body {
   justify-content: center;
   height: 200px;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-canvas);
 }
 
@@ -463,7 +500,7 @@ body {
   gap: 4px;
   padding: 20px;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
 }
 
 .ds-family__glyph {
@@ -504,7 +541,7 @@ body {
   gap: 6px;
   padding: 16px;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   font-size: 20px;
   letter-spacing: -0.01em;
 }
@@ -513,7 +550,7 @@ body {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   overflow: hidden;
 }
 
@@ -577,7 +614,7 @@ body {
   grid-template-columns: 1fr 280px;
   overflow: visible;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
 }
 
 .ds-motion__stage {
@@ -587,7 +624,7 @@ body {
   justify-content: center;
   min-height: 280px;
   padding: 40px;
-  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  border-radius: var(--radius-surface) 0 0 var(--radius-surface);
   background: var(--bg-canvas);
 }
 
@@ -720,10 +757,11 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 180px;
+  min-width: min(180px, calc(50% - 6px));
+  overflow-wrap: anywhere;
   padding: 12px 14px;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   color: var(--text-primary);
   text-decoration: none;
   transition: border-color var(--duration-fast) ease;
@@ -765,7 +803,7 @@ body {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-canvas);
 }
 
@@ -814,7 +852,7 @@ body {
   right: 24px;
   bottom: -24px;
   padding: 6px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-surface);
   box-shadow: 0 0 0 1px var(--border-default), var(--shadow-low);
 }
@@ -825,7 +863,7 @@ body {
   gap: 10px;
   height: 34px;
   padding: 0 10px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
 }
 
 .it-issue[data-focus] {
@@ -888,7 +926,7 @@ body {
   display: flex;
   flex-direction: column;
   padding: 4px 16px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-surface);
   box-shadow: 0 0 0 1px var(--border-default), var(--shadow-low);
 }
@@ -937,7 +975,7 @@ body {
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-surface);
 }
 
@@ -997,7 +1035,7 @@ body {
   gap: 12px;
   padding: 6px 6px 6px 16px;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-canvas);
   font: var(--code-small);
 }
@@ -1099,7 +1137,7 @@ body {
 .ds-md :not(pre) > code,
 .ds-md__ref {
   padding: 1px 5px;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-detail);
   background: var(--bg-well);
   color: var(--text-primary);
   font: var(--code-small);
@@ -1147,7 +1185,7 @@ body {
   padding: 14px 16px;
   overflow-x: auto;
   border: 1px solid var(--border-faint);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: var(--bg-canvas);
   color: var(--text-primary);
   font: var(--code-small);
@@ -1158,7 +1196,7 @@ body {
   margin: 0 0 16px;
   overflow-x: auto;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
 }
 
 .ds-md table {
@@ -1223,7 +1261,7 @@ body {
 .ds-folder::before {
   position: absolute;
   inset: calc(var(--files) * var(--peek) - 20px) 6px 10px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--grain), var(--tint);
   background-blend-mode: overlay, normal;
   content: '';
@@ -1276,7 +1314,7 @@ body {
   height: 100%;
   padding: 7px 12px;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background: var(--bg-surface);
   box-shadow: 0 -2px 8px rgb(0 0 0 / 6%);
   color: var(--text-primary);
@@ -1360,7 +1398,7 @@ body {
   height: var(--front-height);
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   box-shadow:
     inset 0 1px rgb(255 255 255 / 60%),
     0 14px 28px -12px rgb(0 0 0 / 22%);

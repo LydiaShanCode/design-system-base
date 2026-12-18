@@ -1,5 +1,30 @@
 /* Stop component treatments at a nested Base preview. */
 @scope ([data-brand="quiet-luxury"]) to ([data-brand="base"]) {
+  .b-input {
+    border-radius: var(--radius-control-recessed);
+    --ql-inset: var(--ql-field-inset);
+  }
+  :scope .b-dropdown .b-dropdown__trigger {
+    border-color: var(--border-default);
+    box-shadow: var(--ql-inset);
+  }
+  .b-dropdown .b-dropdown__trigger[aria-expanded='true'] {
+    border-color: transparent;
+  }
+  .b-dropdown .b-dropdown__trigger:focus-visible {
+    outline: 2px solid light-dark(#918879, #bdb5a6);
+    outline-offset: 2px;
+  }
+  .b-dropdown > .b-menu-popover > .b-menu {
+    border-radius: var(--radius-control);
+  }
+  .b-dropdown .b-menu__item {
+    border-radius: var(--radius-detail);
+  }
+  .b-dropdown .b-menu__item[data-active]:not(:focus-visible, :hover) {
+    background-color: color-mix(in srgb, var(--bg-selected) 55%, var(--bg-raised));
+  }
+
   :scope :is(.b-card, .b-avatar, .b-menu, .b-tooltip, .b-input, .b-switch__track,
     .b-tabs, .b-menu__item[data-active], .b-menu__item:focus-visible) {
     background-image: var(--ql-stock);
@@ -37,7 +62,7 @@
   .b-tabs {
     background-color: var(--bg-well);
     padding: 4px;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-surface);
   }
   .b-tabs__tab[data-active] {
     background-color: var(--bg-raised);

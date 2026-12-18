@@ -38,7 +38,7 @@
   display: grid;
   place-items: center;
   height: 170px;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   background-color: var(--bg-well);
   font-size: clamp(40px, 6vw, 76px);
 }
@@ -69,7 +69,7 @@
   display: grid;
   place-items: center;
   background: var(--bg-canvas);
-  border-radius: 10px;
+  border-radius: var(--radius-surface);
   height: 90px;
   margin-bottom: 8px;
 }
@@ -81,7 +81,7 @@
   display: block;
   width: 54px;
   height: 48px;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
 }
 .ql-sample .ql-grain:empty {
   width: 100%;
@@ -98,7 +98,7 @@
   margin-bottom: 12px;
 }
 .ds-pair section {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-surface);
   padding: 22px;
   display: grid;
   gap: 18px;
