@@ -4,6 +4,19 @@
     border-radius: var(--radius-control-recessed);
     --ql-inset: var(--ql-field-inset);
   }
+  :scope .b-input:not(.b-dropdown__trigger, [data-invalid]):focus-within {
+    border-color: var(--border-strong);
+    box-shadow: var(--ql-inset);
+  }
+  :scope .b-input[data-invalid]:focus-within {
+    box-shadow: var(--ql-inset), 0 0 0 3px var(--danger-soft);
+  }
+  @media (prefers-contrast: more), (forced-colors: active) {
+    :scope .b-input:focus-within {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
   :scope .b-dropdown .b-dropdown__trigger {
     border-color: var(--border-default);
     box-shadow: var(--ql-inset);
@@ -12,7 +25,7 @@
     border-color: transparent;
   }
   .b-dropdown .b-dropdown__trigger:focus-visible {
-    outline: 2px solid light-dark(#918879, #bdb5a6);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
   .b-dropdown > .b-menu-popover > .b-menu {
@@ -52,8 +65,8 @@
   }
   .b-button[data-variant='primary']:not(:focus-visible),
   .b-button[data-variant='danger']:not(:focus-visible) {
-    box-shadow: inset 1px 1px 1px #ffffff42, inset -1px -1px 1px #25180b38,
-      0 1px 1px #25180b40, 1px 3px 5px light-dark(#47361b2b, #0008);
+    box-shadow: inset 1px 1px 1px #ffffff42, inset -1px -1px 1px #20201e38,
+      0 1px 1px #20201e40, 1px 3px 5px light-dark(#3636342b, #0008);
   }
   .b-button:not(.b-button--icon) {
     padding-inline: 1.15em;

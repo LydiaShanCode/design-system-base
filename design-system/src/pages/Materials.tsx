@@ -16,7 +16,7 @@ export function Materials() {
     <>
       <PageHeader
         title="Quiet Luxury"
-        lead="A warm, tactile brand for Base. Reserve the faint pressed finish for marks and ornaments. Keep labels and actions in high contrast."
+        lead="Use the same paper tone for fields, panels and raised controls. Show depth with grain, edges and shadows. Reserve the faint pressed finish for marks and ornaments. Keep labels and actions in high contrast."
       />
       <section className="ql-sheet">
         <div className="ql-proof ql-grain">
