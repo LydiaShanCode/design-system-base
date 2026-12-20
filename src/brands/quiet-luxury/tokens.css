@@ -48,9 +48,10 @@
   --ql-stock: url('./stock.png');
   --ql-bevel: linear-gradient(155deg, #ffffff1c, transparent 48%, #2929270c);
   /* The inner shadow makes the visible corner look tighter. */
-  --radius-control-recessed: calc(var(--radius-control) + 2px);
-  --ql-field-inset: inset 0 1px 4px light-dark(#35353319, #0005), 0 1px 1px var(--ql-rim);
-  --ql-inset: inset 1px 2px 4px light-dark(#35353329, #0009), 0 1px 1px var(--ql-rim);
+  --ql-inset-compensation: 2px;
+  --radius-control-recessed: calc(var(--radius-control) + var(--ql-inset-compensation));
+  --radius-surface-recessed: calc(var(--radius-surface) + var(--ql-inset-compensation));
+  --ql-inset: inset 0 1px 4px light-dark(#35353319, #0005), 0 1px 1px var(--ql-rim);
   --shadow-low:
     inset 1px 1px 1px var(--ql-rim), inset -1px -1px 1px light-dark(#3838361a, #0006),
     -1px -2px 3px light-dark(#fffffdbd, #ffffff0d),

@@ -15,6 +15,7 @@
     0 1px 1px var(--ql-cut);
 }
 [data-brand='quiet-luxury'] .ql-recess {
+  border-radius: var(--radius-control-recessed);
   box-shadow: var(--ql-inset);
   background: var(--bg-well);
 }

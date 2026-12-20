@@ -1,4 +1,5 @@
 import { SliderPage } from './pages/Slider'
+import { AeroMaterials } from './pages/AeroMaterials'
 import {Materials} from './pages/Materials'
 import type { ComponentType } from 'react'
 import { CheckMotion, MenuMotion, PressMotion, ToggleMotion, TooltipMotion } from './pages/animations'
@@ -34,6 +35,7 @@ export const GROUPS: Group[] = [
   {
     title: 'Foundations',
     pages: [
+      { slug: 'aero', title: 'Brand & materials', Component: AeroMaterials },
       { slug: 'quiet-luxury', title: 'Brand & materials', Component: Materials },
       { slug: 'colors', title: 'Colors', Component: Colors },
       { slug: 'radius', title: 'Radius', Component: Radius },
@@ -90,9 +92,19 @@ export const GROUPS: Group[] = [
   },
 ]
 
+function AeroColors() { return <Colors aero /> }
+function AeroRadius() { return <Radius aero /> }
+
 export function groupsForBrand(brand: string) {
   return GROUPS.map(group => ({
     ...group,
-    pages: group.pages.filter(page => page.Component !== Materials || brand === 'quiet-luxury'),
+    pages: group.pages
+      .filter(page => (page.Component !== Materials && page.Component !== AeroMaterials) || page.slug === brand)
+      .map(page => {
+        if (brand !== 'aero') return page
+        if (page.Component === Radius) return { ...page, Component: AeroRadius }
+        if (page.Component === Colors) return { ...page, Component: AeroColors }
+        return page
+      }),
   }))
 }

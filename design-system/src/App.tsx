@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ChevronDown, Github, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Input, Kbd, Tabs, Menu, MenuItem, type BrandName, brands, useBrand } from 'design-system-base'
+import { useSelectionTravel } from '../../src/components/useSelectionTravel'
 import { groupsForBrand } from './nav'
 import { Intro } from './pages/Intro'
 import { useTheme, type ThemePref } from './theme'
@@ -23,6 +24,7 @@ function useRoute() {
 
 export function App() {
   const slug = useRoute()
+  const selection = useSelectionTravel<HTMLElement>()
   const choice = useBrand()
   const name = brands[choice.brand]
   const [expanded, expand] = useState(false)
@@ -71,8 +73,10 @@ export function App() {
   const Page = page.Component
 
   useEffect(() => {
-    if (page.slug !== slug) window.location.replace('#/')
-  }, [slug, page.slug])
+    if (page.slug === slug) return
+    if (slug === 'aero' || slug === 'quiet-luxury') choice.setBrand(slug)
+    else window.location.replace('#/')
+  }, [slug, page.slug, choice.setBrand])
 
   useEffect(() => {
     document.title = page.slug ? `${page.title} · ${name}` : `${name} design system`
@@ -101,7 +105,12 @@ export function App() {
                 aria-checked={choice.brand === key}
                 active={choice.brand === key}
                 checked={choice.brand === key}
-                onSelect={() => choice.setBrand(key)}
+                onSelect={() => {
+                  if (slug === 'aero' || slug === 'quiet-luxury') {
+                    window.location.hash = key === 'base' ? '#/' : '#/' + key
+                  }
+                  choice.setBrand(key)
+                }}
               >
                 {brands[key]}
               </MenuItem>
@@ -133,7 +142,7 @@ export function App() {
           />
         </div>
 
-        <nav className="ds-nav">
+        <nav ref={selection} className="ds-nav">
           {groups.map((g) => (
             <div key={g.title} className="ds-nav__group">
               {g.title !== 'Introduction' && <div className="ds-nav__title">{g.title}</div>}
@@ -146,6 +155,7 @@ export function App() {
                   aria-current={p.slug === page.slug ? 'page' : undefined}
                   data-active={p.slug === page.slug || undefined}
                 >
+                  <span aria-hidden="true" className="b-selection" />
                   {p.title}
                 </a>
               ))}

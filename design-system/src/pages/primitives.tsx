@@ -296,12 +296,12 @@ export function MenuPage() {
       </Example>
       <Example
         title="Selection"
-        code={code('MenuList, MenuItem, MenuLabel, StatusIcon', `<MenuList>\n  <MenuLabel>Status</MenuLabel>\n  <MenuItem icon={<StatusIcon status="todo" />} shortcut={['2']} checked>Todo</MenuItem>\n</MenuList>`)}
+        code={code('MenuList, MenuItem, MenuLabel, StatusIcon', `<MenuList>\n  <MenuLabel>Status</MenuLabel>\n  <MenuItem icon={<StatusIcon status="todo" />} shortcut={['2']} active checked>Todo</MenuItem>\n</MenuList>`)}
       >
         <MenuList style={{ width: 220 }}>
           <MenuLabel>Status</MenuLabel>
           {(['backlog', 'todo', 'progress', 'done', 'canceled'] as Status[]).map((s, i) => (
-            <MenuItem key={s} icon={<StatusIcon status={s} />} shortcut={[String(i + 1)]} checked={s === status} onSelect={() => setStatus(s)}>
+            <MenuItem key={s} icon={<StatusIcon status={s} />} shortcut={[String(i + 1)]} active={s === status} checked={s === status} onSelect={() => setStatus(s)}>
               {['Backlog', 'Todo', 'In Progress', 'Done', 'Canceled'][i]}
             </MenuItem>
           ))}
@@ -393,7 +393,7 @@ export function TabsPage() {
   const [v, setV] = useState('all')
   return (
     <>
-      <PageHeader title="Tabs" />
+      <PageHeader title="Tabs" lead="Click a tab to move the highlight. The labels stay still. Keyboard selection and reduced motion switch instantly." />
       <Example
         title="View tabs"
         code={code('Tabs', `<Tabs\n  value={view}\n  onChange={setView}\n  items={[\n    { value: 'all', label: 'All issues' },\n    { value: 'active', label: 'Active' },\n    { value: 'backlog', label: 'Backlog' },\n  ]}\n/>`)}

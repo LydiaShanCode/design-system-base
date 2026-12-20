@@ -2,7 +2,7 @@
 @scope ([data-brand="quiet-luxury"]) to ([data-brand="base"]) {
   .b-input {
     border-radius: var(--radius-control-recessed);
-    --ql-inset: var(--ql-field-inset);
+    box-shadow: var(--ql-inset);
   }
   :scope .b-input:not(.b-dropdown__trigger, [data-invalid]):focus-within {
     border-color: var(--border-strong);
@@ -17,9 +17,11 @@
       outline-offset: 2px;
     }
   }
+  :scope .b-switch__track:focus-visible {
+    box-shadow: var(--ql-inset), 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--focus-ring);
+  }
   :scope .b-dropdown .b-dropdown__trigger {
     border-color: var(--border-default);
-    box-shadow: var(--ql-inset);
   }
   .b-dropdown .b-dropdown__trigger[aria-expanded='true'] {
     border-color: transparent;
@@ -34,19 +36,19 @@
   .b-dropdown .b-menu__item {
     border-radius: var(--radius-detail);
   }
-  .b-dropdown .b-menu__item[data-active]:not(:focus-visible, :hover) {
+  .b-dropdown .b-menu__item[data-active]:not(:focus-visible, :hover) > .b-selection {
     background-color: color-mix(in srgb, var(--bg-selected) 55%, var(--bg-raised));
   }
 
   :scope :is(.b-card, .b-avatar, .b-menu, .b-tooltip, .b-input, .b-switch__track,
-    .b-tabs, .b-menu__item[data-active], .b-menu__item:focus-visible) {
+    .b-tabs, .b-menu__item[data-active] > .b-selection, .b-menu__item:focus-visible) {
     background-image: var(--ql-stock);
     background-size: 304px;
   }
 
   /* The light comes from the upper left, including on small moving parts. */
   :scope :is(.b-button[data-variant]:not([data-variant='ghost']),
-    .b-button[data-variant='ghost']:hover, .b-tabs__tab[data-active],
+    .b-button[data-variant='ghost']:hover, .b-tabs__tab[data-active] > .b-selection,
     .b-checkbox__box, .b-switch__thumb, .b-badge, .b-kbd) {
     background-image: var(--ql-stock), var(--ql-bevel);
     background-size: 304px, 100% 100%;
@@ -58,7 +60,7 @@
     background-image: var(--ql-stock), var(--ql-bevel);
   }
   .b-button[data-variant]:not([data-variant='ghost'], :focus-visible),
-  .b-tabs__tab[data-active]:not(:focus-visible),
+  .b-tabs__tab[data-active] > .b-selection,
   .b-checkbox__box:not(:focus-visible),
   .b-switch__thumb, .b-avatar, .b-badge, .b-kbd, .b-card:not([data-elevation='medium']) {
     box-shadow: var(--shadow-low);
@@ -72,16 +74,16 @@
     padding-inline: 1.15em;
     gap: 8px;
   }
-  .b-tabs {
+  :scope .b-tabs {
     background-color: var(--bg-well);
     padding: 4px;
-    border-radius: var(--radius-surface);
+    border-radius: var(--radius-surface-recessed);
   }
-  .b-tabs__tab[data-active] {
+  .b-tabs__tab[data-active] > .b-selection {
     background-color: var(--bg-raised);
   }
   .b-menu__item { height: 36px; }
-  .b-input:not(:focus-within), .b-tabs,
+  .b-tabs,
   .b-switch__track:not(:focus-visible) {
     box-shadow: var(--ql-inset);
   }

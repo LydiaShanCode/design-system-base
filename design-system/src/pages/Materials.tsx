@@ -45,7 +45,7 @@ export function Materials() {
       </section>
       <SectionTitle>Compare brands</SectionTitle>
       <div className="ds-pair">
-        {Object.entries(brands).map(([value, label]) => (
+        {Object.entries(brands).filter(([key]) => key !== 'aero').map(([value, label]) => (
           <section key={value} data-brand={value}>
             <h3>{label}</h3>
             <Input aria-label={'Title in ' + label} value={text} onChange={(e) => setText(e.target.value)} />

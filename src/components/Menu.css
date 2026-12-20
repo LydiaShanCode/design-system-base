@@ -32,13 +32,13 @@
   opacity: 0.45;
 }
 
-.b-menu__item[data-active],
+.b-menu__item[data-active] > .b-selection,
 .b-menu__item:focus-visible {
   background: var(--bg-selected);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .b-menu__item:hover:not(:disabled) {
+  .b-menu__item:hover:not(:disabled, [data-active]) {
     background: var(--bg-selected);
   }
 }

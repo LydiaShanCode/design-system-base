@@ -59,6 +59,7 @@ body {
 }
 
 .ds-nav {
+  isolation: isolate;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -78,6 +79,7 @@ body {
 }
 
 .ds-nav__link {
+  position: relative;
   display: flex;
   align-items: center;
   height: 28px;
@@ -93,14 +95,17 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ds-nav__link:hover {
+  .ds-nav__link:hover:not([data-active]) {
     background: var(--bg-hover);
     color: var(--text-primary);
   }
 }
 
-.ds-nav__link[data-active] {
+.ds-nav__link[data-active] > .b-selection {
   background: var(--bg-selected);
+}
+
+.ds-nav__link[data-active] {
   color: var(--text-primary);
 }
 
@@ -137,7 +142,7 @@ body {
   padding-inline: 6px;
 }
 
-.ds-sidebar__foot .b-tabs__tab[data-active] {
+.ds-sidebar__foot .b-tabs__tab[data-active] > .b-selection {
   background: var(--bg-raised);
 }
 

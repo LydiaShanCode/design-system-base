@@ -19,6 +19,8 @@ import { Button } from 'design-system-base'
 
 ## Brands
 
+Choose [Aero](http://localhost:5190/#/aero) or set `data-brand="aero"` for translucent window frames and glossy controls. Use `var(--aero-sky)` as the backdrop and `.aero-glass` for the frame. Keep long text on `var(--bg-surface)`.
+
 Base remains the default. Use `data-brand="quiet-luxury"` on the document root for the tonal palette, softer elevations and inset controls. Use `data-theme="dark"` independently. The selector writes only the brand preference to local storage.
 
 ```tsx
