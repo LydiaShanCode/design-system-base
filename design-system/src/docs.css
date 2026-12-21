@@ -1447,3 +1447,69 @@ body {
     transition: none;
   }
 }
+
+/* ---- Sound UI ---- */
+
+.ds-sound-rules .ds-specs {
+  padding: 0 0 0 20px;
+}
+
+.ds-code--flush {
+  margin: 0;
+  border: 1px solid var(--border-default);
+}
+
+.ds-sound-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+
+.ds-sound-bar__note {
+  color: var(--text-tertiary);
+  font: var(--text-small);
+}
+
+.ds-sounds {
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-surface);
+  background: var(--bg-surface);
+}
+
+.ds-sound {
+  display: grid;
+  grid-template-columns: auto 120px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+}
+
+.ds-sound + .ds-sound {
+  border-top: 1px solid var(--border-faint);
+}
+
+.ds-sound__name {
+  font: var(--code-small);
+}
+
+.ds-sound__use {
+  color: var(--text-secondary);
+  font: var(--text-small);
+}
+
+.ds-sounds + .ds-block {
+  margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+  .ds-sound {
+    grid-template-columns: auto 1fr;
+  }
+
+  .ds-sound__use {
+    grid-column: 1 / -1;
+  }
+}

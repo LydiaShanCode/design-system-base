@@ -57,6 +57,7 @@
 }
 
 .b-switch__track[data-state="on"] .b-switch__thumb {
+  background: var(--text-on-accent);
   transform: translateX(calc(var(--w) - var(--h)));
 }
 

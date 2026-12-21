@@ -79,7 +79,7 @@ const COLORS: { group: string; tokens: [string, string][] }[] = [
 export function Colors({ aero = false }: { aero?: boolean }) {
   return (
     <>
-      <PageHeader title="Colors" lead={aero ? "Cool neutrals and blue glass. Click a card to copy its token." : "Warm-neutral grays in one family. Color is kept for the accent, status marks and labels. Click a card to copy its token."} />
+      <PageHeader title="Colors" lead={aero ? "Cool neutrals and blue glass. Click a card to copy its token." : "Warm-neutral grays in one family. Black is the primary, near-white in dark. Color is kept for status marks, danger and labels. Click a card to copy its token."} />
       {COLORS.map((g) => (
         <section key={g.group} className="ds-block">
           <SectionTitle>{g.group}</SectionTitle>

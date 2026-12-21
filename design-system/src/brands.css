@@ -198,8 +198,15 @@
     background-image: var(--ql-stock);
     background-size: 304px;
   }
-  .ds-main, .ds-tile, .ds-example__frame, .ql-proof, section:scope, .ds-pair section {
+  :scope :is(.ds-main, .ds-tile, .ds-example__frame, .ql-proof), section:scope, .ds-pair section {
+    border-color: transparent;
     box-shadow: var(--shadow-medium);
+  }
+  .it-issues, .it-settings {
+    box-shadow: var(--shadow-low);
+  }
+  .ds-tile__stage .ss-stage {
+    background: transparent;
   }
   .ds-nav__link[data-active], .ds-code, .ql-sample span.ql-recess {
     border-radius: var(--radius-control-recessed);

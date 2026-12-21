@@ -1,6 +1,7 @@
 /* Base tokens. Light is the default; dark is the same names under
-   [data-theme="dark"]. Warm-neutral grays in one family, color kept for
-   the accent, status marks and labels. */
+   [data-theme="dark"]. Warm-neutral grays in one family. Black is the
+   primary (near-white in dark); color is kept for status marks, danger
+   and labels only. */
 
 :root, [data-brand="base"] {
   color-scheme: light;
@@ -29,20 +30,21 @@
   --border-default: #e6e6e4;
   --border-strong: #d6d6d3;
 
-  /* Accent */
+  /* Accent: black is the primary. Every control that shows "on", "selected"
+     or "focused" uses these, so no other color reads as primary. */
   --button-primary: #000;
   --button-primary-hover: #242424;
-  --accent: #5e6ad2;
-  --accent-hover: #5461c8;
-  --accent-soft: rgba(94, 106, 210, 0.14);
-  --accent-text: #4f5bc4;
-  --focus-ring: rgba(94, 106, 210, 0.42);
+  --accent: #000;
+  --accent-hover: #242424;
+  --accent-soft: rgba(0, 0, 0, 0.07);
+  --accent-text: #1d1d1c;
+  --focus-ring: rgba(0, 0, 0, 0.32);
 
   /* Status */
   --status-backlog: #b4b4b0;
   --status-todo: #a8a8a4;
   --status-progress: #e5b400;
-  --status-done: #5e6ad2;
+  --status-done: var(--accent);
   --status-canceled: #a2a29e;
   --danger: #e5484d;
   --danger-soft: rgba(229, 72, 77, 0.12);
@@ -128,7 +130,7 @@
   --text-primary: #ededec;
   --text-secondary: #8d8d8a;
   --text-tertiary: #636361;
-  --text-on-accent: #ffffff;
+  --text-on-accent: #121212;
 
   --icon-default: #8d8d8a;
   --icon-faint: #4d4d4b;
@@ -137,16 +139,19 @@
   --border-default: #242423;
   --border-strong: #2e2e2d;
 
-  --accent: #5e6ad2;
-  --accent-hover: #6b77dd;
-  --accent-soft: rgba(94, 106, 210, 0.24);
-  --accent-text: #8f98ff;
-  --focus-ring: rgba(113, 122, 230, 0.55);
+  /* In dark, the black primary inverts to near-white */
+  --button-primary: #ededec;
+  --button-primary-hover: #ffffff;
+  --accent: #ededec;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.1);
+  --accent-text: #ededec;
+  --focus-ring: rgba(255, 255, 255, 0.4);
 
   --status-backlog: #696967;
   --status-todo: #a8a8a5;
   --status-progress: #f0bf00;
-  --status-done: #5e6ad2;
+  --status-done: var(--accent);
   --status-canceled: #636361;
   --danger: #eb5757;
   --danger-soft: rgba(235, 87, 87, 0.16);

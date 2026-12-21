@@ -1,6 +1,6 @@
 # design-system-base
 
-Base is a calm, keyboard-first design system in the style of Linear: warm-neutral grays, Inter Variable, one indigo accent, light and dark themes.
+Base is a calm, keyboard-first design system in the style of Linear: warm-neutral grays, Inter Variable, black as the primary (near-white in dark), light and dark themes.
 
 - `src/` holds the tokens (`tokens.css`) and the React primitives, exported from `src/index.ts`.
 - `design-system/` is the docs site, which renders those components directly.

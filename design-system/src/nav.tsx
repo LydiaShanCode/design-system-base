@@ -25,6 +25,7 @@ import {
   TooltipPage,
 } from './pages/primitives'
 import { SKILL_PAGES, SkillsOverview } from './pages/skills'
+import { SoundOverview, SoundPalette } from './pages/sound'
 import { Caption, Code, FontFamilies, Headings, Text } from './pages/typography'
 
 export type Page = { slug: string; title: string; Component?: ComponentType }
@@ -60,6 +61,13 @@ export const GROUPS: Group[] = [
       { slug: 'checkbox-check', title: 'Checkbox check', Component: CheckMotion },
       { slug: 'menu-open', title: 'Menu open', Component: MenuMotion },
       { slug: 'tooltip-delay', title: 'Tooltip', Component: TooltipMotion },
+    ],
+  },
+  {
+    title: 'Sound UI',
+    pages: [
+      { slug: 'sound', title: 'Overview', Component: SoundOverview },
+      { slug: 'sounds', title: 'Sounds', Component: SoundPalette },
     ],
   },
   {
