@@ -10,8 +10,10 @@
 | Source and crop | Property it establishes | Visible evidence | Uncertainty |
 |---|---|---|---|
 | Primary | | | |
-| Detail | | | |
-| Angle or movement | | | |
+| Surface close-up | | | |
+| Edge or construction | | | |
+| Angled view | | | |
+| Different lighting | | | |
 
 **Three cues at actual size**
 

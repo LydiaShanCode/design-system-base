@@ -10,6 +10,8 @@ For critique only, replace the editing instruction with “Return the evidence a
 
 ## 1. Decide what the photographs prove
 
+Before reproducing a physical material or object digitally, gather and study screenshots of real-world photographs of it. Aim for five complementary images per material or object. Include an overall view, a close-up of the surface, an edge or construction detail, an angled view and a view under different lighting. Count suitable user references toward the five. Record what each image teaches you and flag missing evidence.
+
 Choose one primary reference for overall character. Give the others specific jobs. Record the source and crop for each. A reference can inform one property without determining the entire design.
 
 | Photograph | What to inspect |
