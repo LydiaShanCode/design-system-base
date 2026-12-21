@@ -110,6 +110,7 @@ const FOLDERS: { title: string; tint: FolderTint; skills: string[] }[] = [
       'make-interfaces-feel-better',
       'design-taste-frontend',
       'affectui',
+      'ux-writing',
     ],
   },
 ]
