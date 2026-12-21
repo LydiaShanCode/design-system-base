@@ -17,7 +17,7 @@ Trigger this loop only when the requested outcome is to design, build, change or
 
 At the start of each new project, choose a design system that suits the intended mood, audience and references. Respect explicit user choices. If the direction is unclear, use the Base brand in the shared design system. Preserve the established design system in existing projects unless asked to change it.
 
-Before reproducing a physical material or object digitally, gather and study screenshots of real-world photographs of it. Aim for five complementary images per material or object. Include an overall view, a close-up of the surface, an edge or construction detail, an angled view and a view under different lighting. Count suitable user references toward the five. Record what each image teaches you and flag missing evidence.
+Use material-design-review only when creating a new material. For edits, reuse, critiques, new objects using existing materials, or routine UI and 3D work, skip the skill, its playbook and the five-image search. In mixed tasks, apply it only to the new material.
 
 Identify what should catch the eye first, what the user should do next and what must stay unchanged. Inspect the current design, references and shared components. Pick observable success criteria for the intended screen sizes. For an existing design, capture the starting view.
 
@@ -26,7 +26,7 @@ Identify what should catch the eye first, what the user should do next and what 
 - **Hierarchy.** At a glance, can you identify the focal point and the next action? Give competing actions different visual weight. Check whether removing a redundant label, icon or container improves clarity.
 - **Spacing.** Measure the rendered gaps, internal padding and touch targets. Keep related controls closer to each other than to the object above them. Check optical alignment, including icons and shadows.
 - **Copy.** Read the buttons in isolation. Use the shortest wording that predicts the outcome. Give helper text one job. Check the result after activation, including success and failure states.
-- **Consistency.** Verify actual component variants, type, contrast, focus, texture and shadows against the project's design system. For physical objects, compare silhouettes, material response and motion against references at real viewing size.
+- **Consistency.** Verify actual component variants, type, contrast, focus, texture and shadows against the project's design system. For physical objects, check shape and motion at real viewing size using available references.
 - **Interaction.** Try the primary path with appropriate pointer, touch and keyboard input. Check narrow screens, long labels and populated states. Make sure secondary controls remain reachable without hover.
 
 ## Close the loop

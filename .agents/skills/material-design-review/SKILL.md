@@ -1,13 +1,15 @@
 ---
 name: material-design-review
-description: Review web materials, 3D models, shaders and physical interactions against reference photos. Use for realism critiques, implementation refinements and visual regression checks.
+description: Use only when creating a new material. Skip existing material edits, reuse, critiques, modeling, animation and routine UI work.
 ---
 # Material design review
+
+Use material-design-review only when creating a new material. For edits, reuse, critiques, new objects using existing materials, or routine UI and 3D work, skip the skill, its playbook and the five-image search. In mixed tasks, apply it only to the new material.
 
 Read references/PLAYBOOK.md and use references/REVIEW.md for the evidence record. Keep client images and private links out of public documentation.
 
 1. Identify the asset, intended use, scale and scope. Respect critique-only requests. For an implementation request preserve unrelated UI, content and saved designs.
-2. Before reproducing a physical material or object digitally, gather and study screenshots of real-world photographs of it. Aim for five complementary images per material or object. Include an overall view, a close-up of the surface, an edge or construction detail, an angled view and a view under different lighting. Count suitable user references toward the five. Record what each image teaches you and flag missing evidence. Assign each reference a specific job. Choose three visible cues and a rejection condition. If a reference is missing, label the uncertain judgments.
+2. When creating a new material, gather and study screenshots of real-world photographs of it. Aim for five complementary images per new material. Include an overall view, a close-up of the surface, an edge or construction detail, an angled view and a view under different lighting. Count suitable user references toward the five. Record what each image teaches you and flag missing evidence. Assign each reference a specific job. Choose three visible cues and a rejection condition. If a reference is missing, label the uncertain judgments.
 3. Capture the actual baseline before editing. Match framing, lighting, pose, content, viewport and pixel ratio for subsequent comparisons.
 4. Diagnose the biggest discrepancy first. Isolate shape, relief, surface and lighting in that order when relevant. For each proposed change state the observed difference, suspected cause, experiment and acceptance criterion.
 5. Compare the candidate with both the baseline and the references. Keep or revert each experiment based on the visible evidence. After two misses, revisit the diagnosis.
@@ -15,7 +17,7 @@ Read references/PLAYBOOK.md and use references/REVIEW.md for the evidence record
 
 ## Example request
 
-Review the carved frame against these photographs. Check the edge profile at phone size and reflections during a flip. Refine only the frame, and show the same view before and after.
+Create a new carved nacre material for this frame using these photographs. Check the edge profile at phone size and reflections during a flip. Refine only the frame, and show the same view before and after.
 
 ## Craft and light checks
 

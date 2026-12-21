@@ -1,16 +1,16 @@
 # Reference-led design reviews for web materials and 3D models
 
-Use this when making a new surface, object, shader, or physical interaction. Keep one review record in REVIEW.md per asset. Carry the same reference crops, camera, and test scene through every iteration. Preserve the last accepted render.
+Use this playbook only when creating a new material. Keep one review record in REVIEW.md per asset. Carry the same reference crops, camera, and test scene through every iteration. Preserve the last accepted render.
 
 ## Reusable prompt
 
-> Review [asset] in [project] against [reference photos or Figma nodes]. It should feel like [physical object, scale, finish] at [display size] while [interaction]. Preserve [constraints]. Read this playbook and copy REVIEW.md into the project's review folder. Inspect the references and capture the current result before editing. Identify the three most important visible differences. For each, distinguish observation from suspected cause and propose a test. Fix the highest-impact cause first. Compare before and after under identical conditions. Keep changes only when the comparison supports them. Test the result in the actual product, document uncertainties, and stop before deployment unless requested.
+> Create a new [material] for [asset] in [project] against [reference photos or Figma nodes]. It should feel like [physical object, scale, finish] at [display size] while [interaction]. Preserve [constraints]. Read this playbook and copy REVIEW.md into the project's review folder. Inspect the references and capture the current result before editing. Identify the three most important visible differences. For each, distinguish observation from suspected cause and propose a test. Fix the highest-impact cause first. Compare before and after under identical conditions. Keep changes only when the comparison supports them. Test the result in the actual product, document uncertainties, and stop before deployment unless requested.
 
 For critique only, replace the editing instruction with “Return the evidence and ranked experiments. Leave the implementation unchanged.”
 
 ## 1. Decide what the photographs prove
 
-Before reproducing a physical material or object digitally, gather and study screenshots of real-world photographs of it. Aim for five complementary images per material or object. Include an overall view, a close-up of the surface, an edge or construction detail, an angled view and a view under different lighting. Count suitable user references toward the five. Record what each image teaches you and flag missing evidence.
+When creating a new material, gather and study screenshots of real-world photographs of it. Aim for five complementary images per new material. Include an overall view, a close-up of the surface, an edge or construction detail, an angled view and a view under different lighting. Count suitable user references toward the five. Record what each image teaches you and flag missing evidence.
 
 Choose one primary reference for overall character. Give the others specific jobs. Record the source and crop for each. A reference can inform one property without determining the entire design.
 
