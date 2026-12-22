@@ -21,7 +21,7 @@
     color var(--duration-base);
 }
 [data-brand='quiet-luxury'] .ds-tile--name {
-  background-color: var(--bg-well);
+  background-color: var(--bg-raised);
   border-color: var(--border-default);
 }
 [data-brand='quiet-luxury'] .ds-tile__name {
@@ -139,7 +139,7 @@
   .ds-sidebar .ds-browse {
     display: inline-flex;
   }
-  .ds-sidebar[data-expanded='false'] :is(.ds-nav, .ds-search, .ds-sidebar__foot) {
+  .ds-sidebar[data-expanded='false'] :is(.ds-nav, .ds-search, .pattern-launch, .ds-sidebar__foot) {
     display: none;
   }
   .ds-sidebar[data-expanded='true'] {
@@ -148,9 +148,9 @@
     height: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
   }
-  .ds-sidebar :is(.ds-nav, .ds-search, .ds-sidebar__foot) {
+  .ds-sidebar :is(.ds-nav, .ds-search, .pattern-launch, .ds-sidebar__foot) {
     grid-column: 1 / -1;
     width: 100%;
   }
@@ -191,19 +191,40 @@
 @scope ([data-brand='quiet-luxury']) to ([data-brand='base']) {
   :scope :is(.ds-sidebar, .ds-main, .ds-nav__link[data-active] > .b-selection, .ds-example__frame,
     .ds-example__preview, .ds-code, .ds-swatch, .ds-radius-demo, .ds-nested__parent,
-    .ds-nested__child, .ds-brand__tile, .ds-motion__stage, .ds-tile, .it-issues,
-    .it-issue[data-focus], .it-settings, .ds-skills, .ds-skill__desc, .ds-skill-install,
+    .ds-nested__child, .ds-brand__tile, .ds-motion__stage, .ds-tile,
+    .it-settings, .habit-week i, .pattern-message, .dash-chart i, .ds-skills, .ds-skill__desc, .ds-skill-install,
     .ds-md__ref, .ds-md__code, .ds-md th, .ds-file, .ds-sounds, .ql-sample),
   section:scope, .ds-pair section {
     background-image: var(--ql-stock);
     background-size: 304px;
   }
-  :scope :is(.ds-main, .ds-tile, .ds-example__frame, .ql-proof), section:scope, .ds-pair section {
+  :scope .ds-app {
+    background: var(--ql-stock) 0 0 / 304px var(--surface-base);
+  }
+  :scope .ds-sidebar { background-color: var(--surface-base); }
+  /* The scrolling body sits one step above the navigation sheet. */
+  :scope .ds-main {
+    position: relative;
+    background-color: var(--surface-body);
+    box-shadow: var(--shadow-medium);
+  }
+  section:scope, .ds-pair section {
     border-color: transparent;
     box-shadow: var(--shadow-medium);
   }
-  .it-issues, .it-settings {
-    box-shadow: var(--shadow-low);
+
+  :scope .it-settings {
+    background-color: var(--surface-card);
+    box-shadow: none;
+    border: 1px solid var(--border-default);
+  }
+  .ds-tile.ql-elevate, .ds-example__frame {
+    border-color: transparent;
+  }
+  .ds-tile.ql-elevate { overflow: visible; }
+  .ds-tile__stage {
+    overflow: hidden;
+    border-radius: inherit;
   }
   .ds-tile__stage .ss-stage {
     background: transparent;
@@ -214,7 +235,15 @@
   .ql-sample {
     border-radius: var(--radius-surface-recessed);
   }
-  .ds-nav__link[data-active] > .b-selection, .ds-code, .ql-sample {
+  :scope .ds-nav__link[data-active] {
+    font-weight: var(--weight-semibold);
+  }
+  :scope .ds-nav__link[data-active] > .b-selection {
+    background-color: var(--surface-depressed);
+    box-shadow: var(--ql-inset);
+  }
+  :scope .ds-nav__link { --bg-hover: light-dark(#eeeeec, #323230); }
+  .ds-code, .ql-sample {
     box-shadow: var(--ql-inset);
   }
 }
@@ -261,4 +290,74 @@
   @media (prefers-reduced-transparency: reduce) {
     .ds-sidebar { background: var(--bg-canvas); backdrop-filter: none; }
   }
+}
+
+.ql-elevations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
+  gap: 24px;
+}
+.ql-elevations .b-card {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  margin-bottom: 20px;
+  font: var(--text-regular);
+}
+.ql-elevations .ds-prose { margin: 0; }
+.ql-elevations .b-card { align-content: center; gap: 6px; }
+.ql-elevations code { color: var(--text-secondary); font-size: 12px; }
+
+.ql-stack { container-type: inline-size; }
+.ql-stack > svg {
+  display: block;
+  width: 100%;
+  font: 13px var(--font-sans);
+  fill: var(--text-primary);
+}
+.ql-stack-shadow { filter: drop-shadow(2px 5px 6px #15151030); }
+.ql-stack-label { font-size: 15px; }
+.ql-stack .ds-prose { margin: 12px 0 0; }
+@container (max-width: 540px) {
+  .ql-stack-label { font-size: 24px; }
+  .ql-stack-detail { display: none; }
+}
+.ql-stack .b-slider::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  border-color: var(--text-secondary);
+}
+.ql-stack .b-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-color: var(--text-secondary);
+}
+
+.ql-philosophy { margin: -12px 0 24px; }
+.ql-philosophy > .b-button {
+  width: 100%;
+  height: 46px;
+  justify-content: space-between;
+  border-radius: inherit;
+}
+.ql-philosophy > div {
+  padding: 16px 18px 20px;
+  border-top: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  font: var(--text-regular);
+}
+.ql-philosophy :is(p, dl) { max-width: 62ch; margin: 0; }
+.ql-philosophy p + p { margin-top: 12px; }
+.ql-philosophy dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin-top: 16px;
+}
+.ql-philosophy dd { margin: 0; }
+.ql-philosophy :is(dt, strong, h3) { color: var(--text-primary); font-weight: var(--weight-semibold); }
+.ql-philosophy h3 { margin: 20px 0 4px; font-size: inherit; }
+@media (max-width: 520px) {
+  .ql-philosophy dl { grid-template-columns: 1fr; gap: 2px; }
+  .ql-philosophy dd + dt { margin-top: 8px; }
 }

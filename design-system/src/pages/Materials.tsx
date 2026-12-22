@@ -15,12 +15,12 @@ export function Materials() {
   return (
     <>
       <PageHeader
-        title="Quiet Luxury"
-        lead="Use the same paper tone for fields, panels and raised controls. Show depth with grain, edges and shadows. Reserve the faint pressed finish for marks and ornaments. Keep labels and actions in high contrast."
+        title={brands['quiet-luxury']}
+        lead="Keep the paper grain consistent. Pearl rim gives cards a soft upper-left highlight and a shadow below and to the right. Show depth with grain, edges and shadows. Reserve the faint pressed finish for marks and ornaments. Keep labels and actions in high contrast."
       />
       <section className="ql-sheet">
-        <div className="ql-proof ql-grain">
-          <span className="ql-editorial ql-deboss">Quiet Luxury</span>
+        <div className="ql-proof ql-elevate">
+          <span className="ql-editorial ql-deboss">{brands['quiet-luxury']}</span>
         </div>
         <div className="ql-palette">
           {['porcelain', 'chalk', 'limestone', 'fog', 'pewter', 'graphite', 'carbon'].map((t) => (

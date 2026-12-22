@@ -1,6 +1,18 @@
 /* Stop component treatments at a nested Base preview. */
 @scope ([data-brand="quiet-luxury"]) to ([data-brand="base"]) {
+  .b-avatar:not(.b-avatar--empty, .b-avatar--more) {
+    background-color: oklch(from hsl(var(--hue) 52% 56%) var(--ql-avatar-ink) h);
+  }
+  .b-badge[data-tone="neutral"] { background-color: var(--ql-badge-fill); }
+  :is(.ql-recess, [aria-pressed="true"], [aria-selected="true"]) .b-badge {
+    background-color: var(--surface-body);
+  }
+  :is(.ql-recess, [aria-pressed="true"], [aria-selected="true"]) .b-badge[data-tone="danger"] {
+    background-color: color-mix(in srgb, var(--danger) 5%, var(--surface-body));
+  }
+  .b-menu { background-color: var(--surface-floating); }
   .b-input {
+    background-color: var(--surface-recessed);
     border-radius: var(--radius-control-recessed);
     box-shadow: var(--ql-inset);
   }
@@ -17,6 +29,17 @@
       outline-offset: 2px;
     }
   }
+  /* A mark sits inside the paper. Scale the optical correction to the 14px box. */
+  :scope .b-checkbox__box[data-state] {
+    background-image: var(--ql-stock);
+    background-size: 304px;
+    border-radius: calc(var(--radius-detail) + var(--ql-inset-compensation) / 2);
+    box-shadow: var(--ql-inset);
+  }
+  .b-checkbox__box[data-state="off"] {
+    background-color: var(--surface-recessed);
+  }
+  :scope .b-checkbox__box[data-state]:focus-visible,
   :scope .b-switch__track:focus-visible {
     box-shadow: var(--ql-inset), 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--focus-ring);
   }
@@ -40,16 +63,26 @@
     background-color: color-mix(in srgb, var(--bg-selected) 55%, var(--bg-raised));
   }
 
-  :scope :is(.b-card, .b-avatar, .b-menu, .b-tooltip, .b-input, .b-switch__track,
+  :scope :is(.b-card, .b-avatar, .b-label, .b-label__dot, .b-menu, .b-tooltip, .b-input, .b-switch__track,
     .b-tabs, .b-menu__item[data-active] > .b-selection, .b-menu__item:focus-visible) {
     background-image: var(--ql-stock);
     background-size: 304px;
   }
 
+  .b-slider::-webkit-slider-runnable-track {
+    background: var(--ql-stock) center / 304px;
+    height: 3px;
+  }
+  .b-slider::-moz-range-track {
+    background: var(--ql-stock) center / 304px;
+    height: 3px;
+  }
+  .b-slider::-webkit-slider-thumb { margin-top: -5px; }
+
   /* The light comes from the upper left, including on small moving parts. */
   :scope :is(.b-button[data-variant]:not([data-variant='ghost']),
     .b-button[data-variant='ghost']:hover, .b-tabs__tab[data-active] > .b-selection,
-    .b-checkbox__box, .b-switch__thumb, .b-badge, .b-kbd) {
+    .b-switch__thumb, .b-badge, .b-kbd) {
     background-image: var(--ql-stock), var(--ql-bevel);
     background-size: 304px, 100% 100%;
   }
@@ -61,12 +94,11 @@
   }
   .b-button[data-variant]:not([data-variant='ghost'], :focus-visible),
   .b-tabs__tab[data-active] > .b-selection,
-  .b-checkbox__box:not(:focus-visible),
-  .b-switch__thumb, .b-avatar, .b-badge, .b-kbd, .b-card:not([data-elevation='medium']) {
+  .b-switch__thumb, .b-avatar, .b-badge, .b-kbd {
     box-shadow: var(--shadow-low);
   }
   :scope :is(.b-button[data-variant='secondary'], .b-tabs__tab[data-active] > .b-selection,
-    .b-card, .b-menu, .b-kbd) {
+    .b-card:not([data-elevation='flat']), .b-menu, .b-kbd) {
     border-color: transparent;
   }
   .b-slider::-webkit-slider-thumb {

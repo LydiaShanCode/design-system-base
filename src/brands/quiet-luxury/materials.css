@@ -20,10 +20,18 @@
   background: var(--bg-well);
 }
 [data-brand='quiet-luxury'] .ql-elevate {
-  box-shadow: var(--shadow-medium);
-  background: var(--bg-raised);
+  background: var(--surface-card);
 }
 @scope ([data-brand='quiet-luxury']) to ([data-brand='base']) {
+  :scope :is(.ql-elevate, .b-card:not([data-elevation="flat"])) {
+    background-color: var(--surface-card);
+    box-shadow: var(--ql-card-shadow);
+  }
+  :scope .b-card[data-elevation="medium"] {
+    background-color: var(--surface-floating);
+    box-shadow: var(--shadow-high);
+  }
+  :scope .b-card[data-elevation="flat"] { background-color: transparent; }
   :scope, body, .ql-grain, .ql-recess, .ql-elevate {
     background-image: var(--ql-stock);
     background-size: 304px;

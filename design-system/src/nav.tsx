@@ -4,7 +4,7 @@ import { AeroMaterials } from './pages/AeroMaterials'
 import {Materials} from './pages/Materials'
 import type { ComponentType } from 'react'
 import { CheckMotion, MenuMotion, PressMotion, ToggleMotion, TooltipMotion } from './pages/animations'
-import { Colors, Radius, Shadows } from './pages/foundations'
+import { Colors, Radius, Shadows, SurfaceElevation } from './pages/foundations'
 import {
   AvatarPage,
   BadgePage,
@@ -38,9 +38,10 @@ export const GROUPS: Group[] = [
     title: 'Foundations',
     pages: [
       { slug: 'aero', title: 'Brand & materials', Component: AeroMaterials },
-      { slug: 'quiet-luxury', title: 'Brand & materials', Component: Materials },
+      { slug: 'letterpress', title: 'Brand & materials', Component: Materials },
       { slug: 'colors', title: 'Colors', Component: Colors },
       { slug: 'icons', title: 'Icons', Component: IconsPage },
+      { slug: 'letterpress/elevation', title: 'Surface elevation', Component: SurfaceElevation },
       { slug: 'radius', title: 'Radius', Component: Radius },
       { slug: 'shadows', title: 'Shadows', Component: Shadows },
     ],
@@ -103,15 +104,25 @@ export const GROUPS: Group[] = [
   },
 ]
 
+function LetterpressColors() { return <Colors letterpress /> }
+function LetterpressShadows() { return <Shadows letterpress /> }
 function AeroColors() { return <Colors aero /> }
 function AeroRadius() { return <Radius aero /> }
+
+// Keep the original brand key for saved preferences and existing CSS consumers.
+export function brandSlug(brand: string) {
+  return brand === 'quiet-luxury' ? 'letterpress' : brand
+}
 
 export function groupsForBrand(brand: string) {
   return GROUPS.map(group => ({
     ...group,
     pages: group.pages
-      .filter(page => (page.Component !== Materials && page.Component !== AeroMaterials) || page.slug === brand)
+      .filter(page => page.Component !== SurfaceElevation || brand === 'quiet-luxury')
+      .filter(page => (page.Component !== Materials && page.Component !== AeroMaterials) || page.slug === brandSlug(brand))
       .map(page => {
+        if (brand === 'quiet-luxury' && page.Component === Colors) return { ...page, Component: LetterpressColors }
+        if (brand === 'quiet-luxury' && page.Component === Shadows) return { ...page, Component: LetterpressShadows }
         if (brand !== 'aero') return page
         if (page.Component === Radius) return { ...page, Component: AeroRadius }
         if (page.Component === Colors) return { ...page, Component: AeroColors }

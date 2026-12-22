@@ -7,7 +7,7 @@ import './aero/tokens.css'
 import './aero/components.css'
 import './switcher.css'
 
-export const brands = { base: 'No brand', 'quiet-luxury': 'Quiet Luxury', aero: 'Aero' } as const
+export const brands = { base: 'Base', 'quiet-luxury': 'Letterpress', aero: 'Aero' } as const
 export type BrandName = keyof typeof brands
 
 export function useBrand(key = 'base-brand', fallback: BrandName = 'base') {

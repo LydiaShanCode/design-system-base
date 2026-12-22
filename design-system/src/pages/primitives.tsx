@@ -76,9 +76,9 @@ export function ButtonPage() {
       <PageHeader title="Button" />
       <Example
         title="Variants"
-        code={code('Button', `<Button variant="primary">Create issue</Button>\n<Button variant="secondary">Filter</Button>\n<Button variant="ghost">Cancel</Button>\n<Button variant="danger">Delete</Button>`)}
+        code={code('Button', `<Button variant="primary">Create habit</Button>\n<Button variant="secondary">Filter</Button>\n<Button variant="ghost">Cancel</Button>\n<Button variant="danger">Delete</Button>`)}
       >
-        <Button variant="primary">Create issue</Button>
+        <Button variant="primary">Create habit</Button>
         <Button variant="secondary">Filter</Button>
         <Button variant="ghost">Cancel</Button>
         <Button variant="danger">Delete</Button>
@@ -90,18 +90,18 @@ export function ButtonPage() {
       </Example>
       <Example
         title="With icon and shortcut"
-        code={code('Button, Kbd', `<Button variant="primary" icon={<Plus />}>New issue</Button>\n<Button icon={<Link2 />} trailing={<Kbd size="sm">⌘L</Kbd>}>Copy link</Button>`)}
+        code={code('Button, Kbd', `<Button variant="primary" icon={<Plus />}>New chat</Button>\n<Button icon={<Link2 />} trailing={<Kbd size="sm">⌘L</Kbd>}>Copy link</Button>`)}
       >
         <Button variant="primary" icon={<Plus />}>
-          New issue
+          New chat
         </Button>
         <Button icon={<Link2 />} trailing={<Kbd size="sm">⌘L</Kbd>}>
           Copy link
         </Button>
       </Example>
-      <Example title="Disabled" code={code('Button', `<Button variant="primary" disabled>Create issue</Button>`)}>
+      <Example title="Disabled" code={code('Button', `<Button variant="primary" disabled>Create habit</Button>`)}>
         <Button variant="primary" disabled>
-          Create issue
+          Create habit
         </Button>
         <Button disabled>Filter</Button>
       </Example>
@@ -153,10 +153,10 @@ export function CheckboxPage() {
       <PageHeader title="Checkbox" />
       <Example
         title="States"
-        code={code('Checkbox', `const [checked, setChecked] = useState(false)\n\n<Checkbox checked={checked} onChange={setChecked} label="Close sub-issues" />`)}
+        code={code('Checkbox', `const [checked, setChecked] = useState(false)\n\n<Checkbox checked={checked} onChange={setChecked} label="Read 10 pages" />`)}
       >
-        <Checkbox checked={b} onChange={setB} label="Unchecked" />
-        <Checkbox checked={a} onChange={setA} label="Checked" />
+        <Checkbox checked={b} onChange={setB} label="Read 10 pages" />
+        <Checkbox checked={a} onChange={setA} label="Morning walk" />
         <Checkbox checked="mixed" label="Mixed" />
       </Example>
       <Example title="Disabled" code={code('Checkbox', `<Checkbox checked disabled label="Inherited from team" />`)}>
@@ -173,7 +173,7 @@ export function IconButtonPage() {
       <PageHeader title="Icon button" />
       <Example
         title="Variants"
-        code={code('IconButton', `<IconButton label="More" variant="ghost"><MoreHorizontal /></IconButton>\n<IconButton label="Favorite" variant="secondary"><Star /></IconButton>\n<IconButton label="New issue" variant="primary"><Plus /></IconButton>`)}
+        code={code('IconButton', `<IconButton label="More" variant="ghost"><MoreHorizontal /></IconButton>\n<IconButton label="Favorite" variant="secondary"><Star /></IconButton>\n<IconButton label="New chat" variant="primary"><Plus /></IconButton>`)}
       >
         <IconButton label="More" variant="ghost">
           <MoreHorizontal />
@@ -181,7 +181,7 @@ export function IconButtonPage() {
         <IconButton label="Favorite" variant="secondary">
           <Star />
         </IconButton>
-        <IconButton label="New issue" variant="primary">
+        <IconButton label="New chat" variant="primary">
           <Plus />
         </IconButton>
       </Example>
@@ -200,14 +200,14 @@ export function InputPage() {
   return (
     <>
       <PageHeader title="Input" />
-      <Example title="Default" code={code('Input', `<Input placeholder="Issue title" />`)} stack>
+      <Example title="Default" code={code('Input', `<Input placeholder="Habit name" />`)} stack>
         <div className="ds-field">
-          <Input placeholder="Issue title" />
+          <Input placeholder="Habit name" />
         </div>
       </Example>
-      <Example title="With icon and shortcut" code={code('Input, Kbd', `<Input icon={<Search />} placeholder="Search issues" trailing={<Kbd size="sm">/</Kbd>} />`)} stack>
+      <Example title="With icon and shortcut" code={code('Input, Kbd', `<Input icon={<Search />} placeholder="Search conversations" trailing={<Kbd size="sm">/</Kbd>} />`)} stack>
         <div className="ds-field">
-          <Input icon={<Search />} placeholder="Search issues" trailing={<Kbd size="sm">/</Kbd>} />
+          <Input icon={<Search />} placeholder="Search conversations" trailing={<Kbd size="sm">/</Kbd>} />
         </div>
       </Example>
       <Example title="Sizes" code={code('Input', `<Input size="md" placeholder="Medium" />\n<Input size="lg" placeholder="Large" />`)} stack>
@@ -373,9 +373,9 @@ export function SwitchPage() {
   return (
     <>
       <PageHeader title="Switch" />
-      <Example title="States" code={code('Switch', `const [on, setOn] = useState(true)\n\n<Switch checked={on} onChange={setOn} label="Auto-assign to me" />`)} stack>
-        <Switch checked={a} onChange={setA} label="Auto-assign to me" className="ds-switch-row" />
-        <Switch checked={b} onChange={setB} label="Email on mention" className="ds-switch-row" />
+      <Example title="States" code={code('Switch', `const [on, setOn] = useState(true)\n\n<Switch checked={on} onChange={setOn} label="Daily reminder" />`)} stack>
+        <Switch checked={a} onChange={setA} label="Daily reminder" className="ds-switch-row" />
+        <Switch checked={b} onChange={setB} label="Weekly recap" className="ds-switch-row" />
       </Example>
       <Example title="Sizes" code={code('Switch', `<Switch size="sm" checked />\n<Switch size="md" checked />`)}>
         <Switch size="sm" checked />
@@ -396,15 +396,15 @@ export function TabsPage() {
       <PageHeader title="Tabs" lead="Click a tab to move the highlight. The labels stay still. Keyboard selection and reduced motion switch instantly." />
       <Example
         title="View tabs"
-        code={code('Tabs', `<Tabs\n  value={view}\n  onChange={setView}\n  items={[\n    { value: 'all', label: 'All issues' },\n    { value: 'active', label: 'Active' },\n    { value: 'backlog', label: 'Backlog' },\n  ]}\n/>`)}
+        code={code('Tabs', `<Tabs\n  value={view}\n  onChange={setView}\n  items={[\n    { value: 'all', label: 'All chats' },\n    { value: 'active', label: 'Active' },\n    { value: 'archived', label: 'Archived' },\n  ]}\n/>`)}
       >
         <Tabs
           value={v}
           onChange={setV}
           items={[
-            { value: 'all', label: 'All issues' },
+            { value: 'all', label: 'All chats' },
             { value: 'active', label: 'Active' },
-            { value: 'backlog', label: 'Backlog' },
+            { value: 'archived', label: 'Archived' },
           ]}
         />
       </Example>
@@ -416,9 +416,9 @@ export function TooltipPage() {
   return (
     <>
       <PageHeader title="Tooltip" />
-      <Example title="With shortcut" code={code('Tooltip, IconButton', `<Tooltip content="Create issue" shortcut={['C']}>\n  <IconButton label="Create issue"><Plus /></IconButton>\n</Tooltip>`)}>
-        <Tooltip content="Create issue" shortcut={['C']}>
-          <IconButton label="Create issue" variant="secondary">
+      <Example title="With shortcut" code={code('Tooltip, IconButton', `<Tooltip content="Create habit" shortcut={['C']}>\n  <IconButton label="Create habit"><Plus /></IconButton>\n</Tooltip>`)}>
+        <Tooltip content="Create habit" shortcut={['C']}>
+          <IconButton label="Create habit" variant="secondary">
             <Plus />
           </IconButton>
         </Tooltip>

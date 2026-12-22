@@ -1,0 +1,4 @@
+const fs=require('fs'),esbuild=require(process.cwd()+'/node_modules/esbuild')
+const result=esbuild.buildSync({stdin:{contents:fs.readFileSync(__dirname+'/demo.tsx','utf8'),loader:'tsx',resolveDir:process.cwd()},outfile:'out.js',write:false,bundle:true,minify:true,jsx:'automatic',loader:{'.png':'dataurl','.woff2':'dataurl'},define:{'process.env.NODE_ENV':'"production"'}})
+const get=ext=>result.outputFiles.find(x=>x.path.endsWith(ext)).text
+fs.writeFileSync(__dirname+'/Letterpress Playground.html','<!doctype html><html lang="en" data-brand="quiet-luxury"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raised paper · Letterpress</title><style>'+get('.css')+fs.readFileSync(__dirname+'/style.css','utf8')+'</style><div id="root"></div><script>'+get('.js')+'</script></html>')

@@ -31,7 +31,7 @@ export function Example({ title, code, children, align = 'center', stack }: { ti
   return (
     <section className="ds-example">
       {title && <SectionTitle>{title}</SectionTitle>}
-      <div className="ds-example__frame">
+      <div className="ds-example__frame ql-elevate">
         <div className="ds-example__preview" data-align={align} data-stack={stack || undefined}>
           {children}
         </div>

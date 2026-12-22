@@ -799,6 +799,7 @@ body {
 /* ---- Introduction bento ---- */
 
 .ds-bento {
+  grid-auto-flow: dense;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
@@ -847,50 +848,6 @@ body {
 
 .it-buttons {
   gap: 8px;
-}
-
-/* Issue list: a panel hung a gutter in, running off the bottom */
-.it-issues {
-  position: absolute;
-  top: 24px;
-  left: 24px;
-  right: 24px;
-  bottom: -24px;
-  padding: 6px;
-  border-radius: var(--radius-surface);
-  background: var(--bg-surface);
-  box-shadow: 0 0 0 1px var(--border-default), var(--shadow-low);
-}
-
-.it-issue {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 34px;
-  padding: 0 10px;
-  border-radius: var(--radius-control);
-}
-
-.it-issue[data-focus] {
-  background: var(--bg-selected);
-}
-
-.it-issue__id {
-  display: inline-flex;
-  width: 52px;
-  color: var(--text-secondary);
-  font: var(--text-mini);
-  font-weight: var(--weight-medium);
-}
-
-.it-issue__title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  color: var(--text-primary);
-  font: var(--text-small);
-  font-weight: var(--weight-medium);
-  white-space: nowrap;
 }
 
 .it-type {
@@ -964,13 +921,6 @@ body {
   gap: 8px;
   height: 100%;
   padding: 0 20px;
-}
-
-.it-menu {
-  position: absolute;
-  top: 24px;
-  left: 50%;
-  transform: translateX(-50%);
 }
 
 /* ---- Skills: list is a 12px card, rows inset 16px; files render as quiet prose ---- */

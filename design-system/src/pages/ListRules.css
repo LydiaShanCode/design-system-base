@@ -1,0 +1,6 @@
+.list-rules { margin:16px 0 24px; border:1px solid var(--border-default); border-radius:var(--radius-surface); }
+.list-rules summary { cursor:pointer; font:var(--text-small); font-weight:var(--weight-semibold); padding:16px; }
+.list-rules section { padding:20px 16px; border-top:1px solid var(--border-default); }
+.list-rules h3 { margin:0 0 6px; font-size:16px; }
+.rule-shot { display:block; cursor:zoom-in; margin-top:14px; }
+.rule-shot img { display:block; width:100%; height:auto; border:1px solid var(--border-default); border-radius:var(--radius-control); }

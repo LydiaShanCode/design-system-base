@@ -1,27 +1,34 @@
 /* The brand and the host's color scheme are independent. */
 [data-brand='quiet-luxury'],
 [data-brand='quiet-luxury'] [data-theme] {
-  /* One paper tone across fields, panels and raised controls. Keep blue two
-     steps below red and green throughout the neutral surface scale. */
-  --porcelain: #fafaf8;
+  /* Keep the light paper slightly warm. */
+  --porcelain: #efefed;
   --chalk: #ececea;
   --limestone: #e6e6e4;
   --fog: #d1d1cf;
   --pewter: #a6a6a4;
   --graphite: #484846;
   --carbon: #252523;
-  --bg-well: light-dark(var(--limestone), #191917);
-  --bg-canvas: light-dark(var(--chalk), #20201e);
-  --bg-surface: light-dark(var(--porcelain), var(--carbon));
+  --bg-well: light-dark(#efeee9, #191917);
+  /* Pearl rim. The card catches light against a brighter workspace. */
+  --surface-base: light-dark(#f4f3ef, #20201e);
+  --surface-body: light-dark(#fffefc, var(--carbon));
+  --surface-card: light-dark(#f7f6f2, var(--carbon));
+  --surface-floating: var(--surface-body);
+  --surface-recessed: var(--surface-body);
+  --ql-badge-fill: light-dark(#dededc, #454543);
+  --surface-depressed: light-dark(#eceae5, #454543);
+  --bg-canvas: var(--surface-body);
+  --bg-surface: var(--bg-canvas);
   --bg-raised: var(--bg-surface);
-  --bg-hover: light-dark(#eeeeec, #393937);
-  --bg-selected: light-dark(#dededc, #454543);
+  --bg-hover: light-dark(#e7e7e5, #393937);
+  --bg-selected: var(--surface-depressed);
   --bg-overlay: light-dark(#20201e2e, #09090788);
   --text-primary: light-dark(var(--carbon), var(--chalk));
-  --text-secondary: light-dark(#64635f, #bdbcb5);
-  --text-tertiary: light-dark(#73716b, var(--pewter));
+  --text-secondary: light-dark(#4d4c48, #d2d1cc);
+  --text-tertiary: light-dark(#5c5b56, #b9b9b7);
   --icon-default: light-dark(var(--graphite), var(--fog));
-  --icon-faint: light-dark(#918f88, #83817b);
+  --icon-faint: light-dark(#74736e, #aaa9a4);
   --border-faint: light-dark(#ebebe9, #323230);
   --border-default: light-dark(#dededc, #41413f);
   --border-strong: light-dark(#c4c4c2, #676765);
@@ -32,6 +39,26 @@
   --accent-text: var(--text-primary);
   --accent-soft: light-dark(#35353314, #f7f7f51a);
   --text-on-accent: light-dark(var(--porcelain), #20201e);
+  /* Muted printing inks. Keep avatar lightness stable across name hues. */
+  --ql-avatar-ink: 53% 0.052;
+  --ql-chart-teal: var(--label-teal);
+  --ql-chart-orange: var(--label-orange);
+  --ql-chart-purple: var(--label-purple);
+  --ql-chart-blue: var(--label-blue);
+  --label-red: light-dark(#a96861, #cb9189);
+  --label-orange: light-dark(#aa784e, #cca07a);
+  --label-yellow: light-dark(#9f833f, #c5ad74);
+  --label-green: light-dark(#688363, #98af90);
+  --label-teal: light-dark(#537f79, #8ab1ab);
+  --label-blue: light-dark(#607f99, #91acc4);
+  --label-indigo: light-dark(#696f95, #999fc4);
+  --label-purple: light-dark(#896e91, #b39bb9);
+  --label-gray: light-dark(#807e79, #aba9a3);
+  --danger: #984f49;
+  --danger-text: light-dark(#8e443e, #e2a29b);
+  --danger-soft: light-dark(#984f4917, #c97b7426);
+  --warning: var(--label-orange);
+  --status-progress: var(--label-yellow);
   --status-done: var(--accent);
   --focus-ring: light-dark(#595957cc, #e5e5e3cc);
   --duration-fast: 155ms;
@@ -40,24 +67,27 @@
   --ease-out: cubic-bezier(0.22, 0.68, 0.18, 1);
   --ql-rim: light-dark(#fffffde6, #ffffff30);
   --ql-cut: light-dark(#30302e5c, #000b);
-  --ql-face: light-dark(#cbcbc9, #40403e);
+  --ql-face: light-dark(#adadab, #646462);
   --control-sm: 28px;
   --control-md: 34px;
   --control-lg: 40px;
   /* Pulp and directional relief baked into one transparent tile. */
-  --ql-stock: url('./stock.png');
+  --ql-stock: url('./warm-stock.svg');
   --ql-bevel: linear-gradient(155deg, #ffffff1c, transparent 48%, #2929270c);
   /* The inner shadow makes the visible corner look tighter. */
   --ql-inset-compensation: 2px;
   --radius-control-recessed: calc(var(--radius-control) + var(--ql-inset-compensation));
   --radius-surface-recessed: calc(var(--radius-surface) + var(--ql-inset-compensation));
   --ql-inset: inset 0 1px 4px light-dark(#35353319, #0005), 0 1px 1px var(--ql-rim);
-  /* Diffuse relief without a painted rim. */
-  --shadow-low:
-    -1px -2px 4px light-dark(#fffffd88, #ffffff0a),
-    0 2px 4px -1px light-dark(#36363430, #0009),
-    1px 4px 8px -2px light-dark(#36363419, #0005);
-  --shadow-medium: var(--shadow-low), 2px 8px 18px -5px light-dark(#2b2b292b, #0009);
+  /* Pearl rim A. No directional border, upper-left shade or secondary lower shadow. */
+  --ql-light: -1px -2px 4px light-dark(rgb(255 255 253 / 67.1%), rgb(255 255 255 / 5%));
+  --ql-contact: light-dark(rgb(54 54 52 / 7.6%), rgb(0 0 0 / 7.6%));
+  --ql-depth: light-dark(#2b2b292b, #0009);
+  --ql-lift: 2px 8px 18px -5px var(--ql-depth);
+  --shadow-low: var(--ql-light), 0 2px 4.1px -1px var(--ql-contact);
+  --shadow-medium: var(--shadow-low), var(--ql-lift);
+  --ql-card-shadow: var(--ql-light), 1px 2px 4.1px -1px var(--ql-contact),
+    3px 8px 18px -5px var(--ql-depth);
   --shadow-high: var(--shadow-medium), 2px 18px 38px -14px light-dark(#30302e36, #000a);
   --font-editorial: 'Iowan Old Style', 'Baskerville', 'Times New Roman', serif;
   --ql-studio: linear-gradient(

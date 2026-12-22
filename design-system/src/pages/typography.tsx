@@ -82,7 +82,7 @@ export function Headings() {
 
 const TEXT: [string, string, string][] = [
   ['Large', '--text-large', '15 / 24 · body copy and descriptions'],
-  ['Regular', '--text-regular', '14 / 20 · issue titles, comments'],
+  ['Regular', '--text-regular', '14 / 20 · messages, journal entries'],
   ['Small', '--text-small', '13 / 20 · the default UI size'],
 ]
 
@@ -93,11 +93,11 @@ export function Text() {
       <div className="ds-type-list">
         {TEXT.map(([label, token, meta]) => (
           <TypeRow key={token} label={label} token={token} meta={meta}>
-            <span style={{ font: `var(${token})` }}>Fix the login redirect loop when a session expires mid-request.</span>
+            <span style={{ font: `var(${token})` }}>You’ve reached your reading goal four days in a row.</span>
           </TypeRow>
         ))}
         <TypeRow label="Small medium" token="--weight-medium" meta="13 / 20 · 510 · buttons, nav, labels">
-          <span style={{ font: 'var(--text-small)', fontWeight: 510 }}>Create issue</span>
+          <span style={{ font: 'var(--text-small)', fontWeight: 510 }}>Start a conversation</span>
         </TypeRow>
       </div>
     </>

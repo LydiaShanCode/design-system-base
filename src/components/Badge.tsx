@@ -20,7 +20,7 @@ export interface LabelProps extends HTMLAttributes<HTMLSpanElement> {
 export function Label({ color, className, children, ...rest }: LabelProps) {
   return (
     <span className={cx('b-label', className)} {...rest}>
-      <span className="b-label__dot" style={{ background: `var(--label-${color})` }} />
+      <span className="b-label__dot" style={{ backgroundColor: `var(--label-${color})` }} />
       {children}
     </span>
   )

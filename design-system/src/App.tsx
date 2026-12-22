@@ -1,8 +1,10 @@
+import { Workspace } from './pages/Workspace'
+import { DashboardLab } from './pages/DashboardLab'
 import { ArrowLeft, ArrowRight, ChevronDown, Github, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Input, Kbd, Tabs, Menu, MenuItem, type BrandName, brands, useBrand } from 'design-system-base'
 import { useSelectionTravel } from '../../src/components/useSelectionTravel'
-import { groupsForBrand } from './nav'
+import { brandSlug, groupsForBrand } from './nav'
 import { Intro } from './pages/Intro'
 import { useTheme, type ThemePref } from './theme'
 
@@ -22,9 +24,15 @@ function useRoute() {
   return slug
 }
 
+function Navigation({ children }: { children: React.ReactNode }) {
+  const selection = useSelectionTravel<HTMLElement>()
+  return <nav ref={selection} className="ds-nav">{children}</nav>
+}
+
 export function App() {
   const slug = useRoute()
-  const selection = useSelectionTravel<HTMLElement>()
+  const pattern = /^(?:patterns\/)?(habit-tracker|agent-ide|agent-chat|inventory|payments|canvas|video-editor)$/.exec(slug)?.[1]
+  const lab = slug === 'letterpress/dashboard'
   const choice = useBrand()
   const name = brands[choice.brand]
   const [expanded, expand] = useState(false)
@@ -33,6 +41,7 @@ export function App() {
   const search = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
+    if (pattern) return
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
@@ -45,7 +54,7 @@ export function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [pattern])
 
   const available = useMemo(() => groupsForBrand(choice.brand), [choice.brand])
   const pages = available.flatMap(group => group.pages)
@@ -73,15 +82,22 @@ export function App() {
   const Page = page.Component
 
   useEffect(() => {
-    if (page.slug === slug) return
+    if (pattern === 'agent-chat') return window.location.replace('#/patterns/agent-ide')
+    if (pattern === 'video-editor') return window.location.replace('#/patterns/canvas')
+    if (pattern || page.slug === slug) return
     if (slug === 'animated-icons') return window.location.replace('#/icons')
-    if (slug === 'aero' || slug === 'quiet-luxury') choice.setBrand(slug)
+    if (slug === 'quiet-luxury') window.location.replace('#/letterpress')
+    else if (slug === 'letterpress' || slug === 'letterpress/elevation' || lab) choice.setBrand('quiet-luxury')
+    else if (slug === 'aero') choice.setBrand('aero')
     else window.location.replace('#/')
   }, [slug, page.slug, choice.setBrand])
 
   useEffect(() => {
-    document.title = page.slug ? `${page.title} · ${name}` : `${name} design system`
-  }, [page, name])
+    document.title = pattern ? `Patterns · ${name}` : lab ? 'Dashboard playground · Letterpress' : page.slug ? `${page.title} · ${name}` : `${name} design system`
+  }, [page, name, lab, pattern])
+
+  if (pattern) return <Workspace pattern={pattern} />
+  if (lab) return <DashboardLab />
 
   return (
     <div className="ds-app">
@@ -107,8 +123,8 @@ export function App() {
                 active={choice.brand === key}
                 checked={choice.brand === key}
                 onSelect={() => {
-                  if (slug === 'aero' || slug === 'quiet-luxury') {
-                    window.location.hash = key === 'base' ? '#/' : '#/' + key
+                  if (slug === 'aero' || slug === 'letterpress' || slug === 'letterpress/elevation') {
+                    window.location.hash = key === 'base' ? '#/' : '#/' + brandSlug(key)
                   }
                   choice.setBrand(key)
                 }}
@@ -143,7 +159,7 @@ export function App() {
           />
         </div>
 
-        <nav ref={selection} className="ds-nav">
+        <Navigation>
           {groups.map((g) => (
             <div key={g.title} className="ds-nav__group">
               {g.title !== 'Introduction' && <div className="ds-nav__title">{g.title}</div>}
@@ -163,8 +179,11 @@ export function App() {
             </div>
           ))}
           {!groups.length && <div className="ds-nav__empty">No pages match “{query}”</div>}
-        </nav>
+        </Navigation>
 
+        <a className="ds-brandlink pattern-launch" href="#/patterns/habit-tracker" onClick={() => expand(false)}>
+          Open Patterns <ArrowRight size={14} />
+        </a>
         <div className="ds-sidebar__foot">
           <Tabs
             value={pref}
