@@ -33,3 +33,12 @@
   height: 30px;
   color: var(--text-primary);
 }
+.ds-icon-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-primary);
+  text-decoration-color: var(--text-tertiary);
+  text-underline-offset: 4px;
+}
+.ds-icon-link:hover { text-decoration-color: currentColor; }

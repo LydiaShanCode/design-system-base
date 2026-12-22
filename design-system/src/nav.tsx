@@ -1,4 +1,4 @@
-import { AnimatedIconsPage } from './pages/AnimatedIcons'
+import { IconsPage, IconTransitionsPage } from './pages/AnimatedIcons'
 import { SliderPage } from './pages/Slider'
 import { AeroMaterials } from './pages/AeroMaterials'
 import {Materials} from './pages/Materials'
@@ -40,6 +40,7 @@ export const GROUPS: Group[] = [
       { slug: 'aero', title: 'Brand & materials', Component: AeroMaterials },
       { slug: 'quiet-luxury', title: 'Brand & materials', Component: Materials },
       { slug: 'colors', title: 'Colors', Component: Colors },
+      { slug: 'icons', title: 'Icons', Component: IconsPage },
       { slug: 'radius', title: 'Radius', Component: Radius },
       { slug: 'shadows', title: 'Shadows', Component: Shadows },
     ],
@@ -57,7 +58,7 @@ export const GROUPS: Group[] = [
   {
     title: 'Animations',
     pages: [
-      { slug: 'animated-icons', title: 'Animated icons', Component: AnimatedIconsPage },
+      { slug: 'icon-transitions', title: 'Icon transitions', Component: IconTransitionsPage },
       { slug: 'button-press', title: 'Button press', Component: PressMotion },
       { slug: 'switch-toggle', title: 'Switch toggle', Component: ToggleMotion },
       { slug: 'checkbox-check', title: 'Checkbox check', Component: CheckMotion },

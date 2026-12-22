@@ -74,6 +74,7 @@ export function App() {
 
   useEffect(() => {
     if (page.slug === slug) return
+    if (slug === 'animated-icons') return window.location.replace('#/icons')
     if (slug === 'aero' || slug === 'quiet-luxury') choice.setBrand(slug)
     else window.location.replace('#/')
   }, [slug, page.slug, choice.setBrand])
