@@ -33,3 +33,5 @@ export { Dropdown, type DropdownProps } from './components/Dropdown'
 export { Pressable } from './components/Pressable'
 export { RichText, textRuns, type RichValue } from './components/RichText'
 export { sounds, basePatch, useUISound, useSoundEnabled, SoundProvider, type SoundName } from './sounds'
+
+export { AnimatedIcon, IconSwap, type AnimatedIconProps, type AnimatedIconName, type IconSwapProps } from './components/AnimatedIcons'
