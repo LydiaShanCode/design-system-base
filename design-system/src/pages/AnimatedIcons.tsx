@@ -7,6 +7,7 @@ const icons = [
   ['add-card', 'Add new card'],
   ['download-card', 'Download card'],
   ['share', 'Share'],
+  ['send', 'Send'],
 ] as const
 
 function Specimen({ name, label }: { name: AnimatedIconName; label: string }) {

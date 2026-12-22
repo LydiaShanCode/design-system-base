@@ -1,6 +1,6 @@
 .ds-icon-samples {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   width: min(100%, 540px);
   gap: 8px;
 }
@@ -20,6 +20,7 @@
   text-align: center;
 }
 @media (max-width: 520px) {
+  .ds-icon-samples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ds-example__preview:has(.ds-icon-samples) { padding: 12px 6px; }
   .ds-icon-sample span { font: var(--text-mini); }
 }
