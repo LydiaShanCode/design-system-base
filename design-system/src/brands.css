@@ -10,10 +10,15 @@
   gap: 4px;
 }
 .ds-heading .ds-brandlink {
-  padding: 0 0 0 4px;
+  /* Same 8px inset as the rows below, so every label shares one left edge. */
+  padding: 0 0 0 8px;
 }
 .ds-heading .b-button {
   color: var(--text-secondary);
+}
+/* Fill the row so hover and focus match the page links above it. */
+.ds-sidebar .pattern-launch {
+  align-self: stretch;
 }
 .ds-app :is(.ds-main, .ds-sidebar, .ds-tile, .ds-nav__link) {
   transition:
@@ -158,6 +163,21 @@
     height: 100%;
     width: auto;
   }
+  /* Fingers need 44px. Mouse-sized rows return at 960px. */
+  .ds-sidebar :is(.ds-nav__link, .ds-brandlink, .ds-heading .b-button, .ds-browse, .ds-search .b-input) {
+    height: 44px;
+  }
+  .ds-sidebar__foot .b-tabs__tab {
+    height: 36px;
+  }
+  .ds-sidebar .ds-open {
+    width: 44px;
+    height: 44px;
+  }
+  /* iOS zooms the page when a focused field is smaller than 16px. */
+  .ds-search .b-input__field {
+    font-size: 16px;
+  }
   .ds-main {
     margin: 0 6px 6px;
   }
@@ -175,6 +195,11 @@
   }
   .ds-wordmark {
     font-size: 28px;
+  }
+}
+@media (hover: none) {
+  .ds-search .b-kbd {
+    display: none;
   }
 }
 @media (max-width: 610px) {
@@ -235,9 +260,6 @@
   .ql-sample {
     border-radius: var(--radius-surface-recessed);
   }
-  :scope .ds-nav__link[data-active] {
-    font-weight: var(--weight-semibold);
-  }
   :scope .ds-nav__link[data-active] > .b-selection {
     background-color: var(--surface-depressed);
     box-shadow: var(--ql-inset);
@@ -259,13 +281,14 @@
     box-shadow: inset 1px 1px 0 var(--aero-rim);
     z-index: 2;
   }
+  /* TODO(Lydia): Section titles and page links are the same color in Aero, so the
+     groups are hard to scan. Give .ds-nav__title its own rule with a quieter text
+     token. Keep the glow, and stay at 4.5:1 or better in light and dark. */
   .ds-nav__title, .ds-heading { color: var(--text-primary); text-shadow: 0 0 5px var(--bg-surface); }
-  .ds-nav__link { color: var(--text-primary); }
   .ds-nav__link[data-active] > .b-selection, .ds-sidebar__foot .b-tabs__tab[data-active] > .b-selection {
     background: var(--aero-highlight);
     box-shadow: var(--aero-glow);
   }
-  .ds-nav__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
   .ds-main {
     background: linear-gradient(var(--bg-canvas), var(--bg-surface) 230px);
     box-shadow: 0 0 0 1px var(--aero-edge), 0 0 0 2px var(--aero-rim), 0 3px 12px #09224550;
@@ -286,6 +309,10 @@
     font-weight: 400;
     color: white;
     text-shadow: 0 1px 3px #003f77, 0 0 16px #cbffff;
+  }
+  /* The open menu covers the page, and blurred content behind it looks like selected rows. */
+  @media (max-width: 959px) {
+    .ds-sidebar[data-expanded='true'] { background: var(--aero-reflection), var(--bg-canvas); }
   }
   @media (prefers-reduced-transparency: reduce) {
     .ds-sidebar { background: var(--bg-canvas); backdrop-filter: none; }

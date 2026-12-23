@@ -24,9 +24,23 @@ function useRoute() {
   return slug
 }
 
-function Navigation({ children }: { children: React.ReactNode }) {
+function Navigation({ children, reveal }: { children: React.ReactNode; reveal: string }) {
   const selection = useSelectionTravel<HTMLElement>()
-  return <nav ref={selection} className="ds-nav">{children}</nav>
+
+  // Deep links and the pager can select a page that sits outside the visible part of the list.
+  // Move only the list: scrollIntoView would also scroll the page around it.
+  useEffect(() => {
+    const list = selection.current
+    const link = list?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!list?.clientHeight || !link) return
+    const view = list.getBoundingClientRect()
+    const item = link.getBoundingClientRect()
+    const middle = item.top + item.height / 2
+    if (middle > view.top && middle < view.bottom) return
+    list.scrollTop += middle - view.top - view.height / 2
+  }, [reveal, selection])
+
+  return <nav ref={selection} className="ds-nav" aria-label="Design system pages">{children}</nav>
 }
 
 export function App() {
@@ -159,7 +173,7 @@ export function App() {
           />
         </div>
 
-        <Navigation>
+        <Navigation reveal={`${choice.brand}/${page.slug}/${expanded}`}>
           {groups.map((g) => (
             <div key={g.title} className="ds-nav__group">
               {g.title !== 'Introduction' && <div className="ds-nav__title">{g.title}</div>}

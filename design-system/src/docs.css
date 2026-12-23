@@ -55,7 +55,7 @@ body {
 }
 
 .ds-search {
-  margin: 8px 0 14px;
+  margin: 8px 0 6px;
 }
 
 .ds-nav {
@@ -64,7 +64,12 @@ body {
   min-height: 0;
   overflow-y: auto;
   margin: 0 -2px;
-  padding: 0 2px;
+  padding: var(--nav-fade) 2px;
+  scroll-padding: var(--nav-fade);
+  /* Soften both scroll edges so a row never ends mid-letter. The matching
+     padding keeps the first and last rows clear of the fade at rest. */
+  --nav-fade: 12px;
+  mask-image: linear-gradient(transparent, #000 var(--nav-fade), #000 calc(100% - var(--nav-fade)), transparent);
 }
 
 .ds-nav__group + .ds-nav__group {
@@ -73,7 +78,7 @@ body {
 
 .ds-nav__title {
   padding: 0 8px 4px;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font: var(--text-mini);
   font-weight: var(--weight-medium);
 }
@@ -85,19 +90,15 @@ body {
   height: 28px;
   padding: 0 8px;
   border-radius: var(--radius-control);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font: var(--text-small);
-  font-weight: var(--weight-medium);
   text-decoration: none;
-  transition:
-    background-color var(--duration-fast) ease,
-    color var(--duration-fast) ease;
+  transition: background-color var(--duration-fast) ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ds-nav__link:hover:not([data-active]) {
+  :is(.ds-nav__link:not([data-active]), .ds-sidebar .pattern-launch):hover {
     background: var(--bg-hover);
-    color: var(--text-primary);
   }
 }
 
@@ -106,12 +107,13 @@ body {
 }
 
 .ds-nav__link[data-active] {
-  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
 }
 
-.ds-nav__link:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--focus-ring);
+/* Drawn inside the row so the scrolling list cannot clip it. */
+.ds-sidebar a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .ds-nav__empty {
