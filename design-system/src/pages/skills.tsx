@@ -100,6 +100,19 @@ const FOLDERS: { title: string; tint: FolderTint; skills: string[] }[] = [
   { title: 'Motion', tint: 'lilac', skills: ['animate', 'choreograph', 'gestures', 'animation-performance'] },
   { title: 'Review', tint: 'peach', skills: ['review-animations', 'find-animation-opportunities', 'animation-vocabulary'] },
   { title: 'Craft', tint: 'mint', skills: ['emil-design-eng', 'stageshow'] },
+  {
+    title: 'Taste',
+    tint: 'sky',
+    skills: [
+      'impeccable',
+      'web-design-guidelines',
+      'anti-ui-slop',
+      'make-interfaces-feel-better',
+      'design-taste-frontend',
+      'affectui',
+      'ux-writing',
+    ],
+  },
 ]
 
 function folders() {
