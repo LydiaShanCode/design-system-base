@@ -21,6 +21,23 @@ Use material-design-review only when creating a new material. For edits, reuse, 
 
 Identify what should catch the eye first, what the user should do next and what must stay unchanged. Inspect the current design, references and shared components. Pick observable success criteria for the intended screen sizes. For an existing design, capture the starting view.
 
+## Mandatory layout audit
+
+For screenshots and implemented designs, inspect layout before praise, styling suggestions or animation ideas. Check each element against its neighbors and the whole composition.
+
+- **Alignment.** Trace shared edges, baselines and centers. Check optical alignment of text, icons and controls.
+- **Spacing.** Compare adjacent gaps, internal padding and vertical rhythm. Flag inconsistent intervals.
+- **Grouping.** Check that related elements read as a unit and unrelated elements have enough separation.
+- **Balance.** Account for every unusually large empty space. Look for floating elements, uneven visual weight and unintended asymmetry.
+- **Containment.** Check for clipping, overflow, collisions and elements too close to boundaries.
+- **Grid consistency.** Compare neighboring cards, dimensions, gutters and the positions of equivalent content.
+
+For implementations, measure actual rendered positions, dimensions and gaps at desktop and mobile widths. Recheck affected layouts after fixes. For screenshots, use visible landmarks and identify anything the crop leaves uncertain.
+
+Report defects first. Do not assume an inconsistency is intentional. Withhold layout approval until each discrepancy is corrected or explained by a deliberate design decision. For critique only, identify the issue and recommend a correction without editing the design.
+
+Then check missing elements and incorrect text, verify that actions match their outcomes, review hierarchy and consider visual polish last.
+
 ## Review the result
 
 - **Hierarchy.** At a glance, can you identify the focal point and the next action? Give competing actions different visual weight. Check whether removing a redundant label, icon or container improves clarity.
