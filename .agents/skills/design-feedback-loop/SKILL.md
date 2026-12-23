@@ -15,7 +15,7 @@ Trigger this loop only when the requested outcome is to design, build, change or
 
 ## Before designing
 
-At the start of each new project, choose a design system that suits the intended mood, audience and references. Respect explicit user choices. If the direction is unclear, use the Base brand in the shared design system. Preserve the established design system in existing projects unless asked to change it.
+At the start of each new project, choose a design system that suits the intended mood, audience and references. Respect explicit user choices. If the direction is unclear, use the Base brand in the shared design system. Preserve the established design system in existing projects unless asked to change it. **Brand and style consistency comes first.** When the user shares a reference or asks for something similar to another product, assume they mean the high-level shape, interaction pattern or layout. Adapt that pattern using the project’s established components, typography, colors, materials and visual effects. Adopt the reference’s styling only when the user explicitly requests it. Reuse shared components and variants first. Separate layout decisions from brand styling. Identify whether the group or each control owns the visual treatment. Document why any local override is necessary, verify it across supported themes and interaction states, and add regression checks for recurring failures.
 
 Use material-design-review only when creating a new material. For edits, reuse, critiques, new objects using existing materials, or routine UI and 3D work, skip the skill, its playbook and the five-image search. In mixed tasks, apply it only to the new material.
 
@@ -37,6 +37,21 @@ For implementations, measure actual rendered positions, dimensions and gaps at d
 Report defects first. Do not assume an inconsistency is intentional. Withhold layout approval until each discrepancy is corrected or explained by a deliberate design decision. For critique only, identify the issue and recommend a correction without editing the design.
 
 Then check missing elements and incorrect text, verify that actions match their outcomes, review hierarchy and consider visual polish last.
+
+## Mandatory theme review
+
+For multi-theme products, run the mandatory theme review before shipping UI changes. Inspect screenshots of each affected screen in every supported theme on mobile and desktop, including logos, typography, icons, controls and interaction states.
+
+- Compare the same content side by side at matching viewport sizes. Review the first paint and switch themes while the screen is open when supported.
+- Check wordmarks, primary and secondary text, captions, placeholders and icons against their actual backgrounds, including textured surfaces and overlays. Measure contrast and verify that text hierarchy remains clear.
+- Inspect applicable default, hover, pressed, selected, disabled, keyboard focus, loading, success and error states. Confirm that artwork and fixed-color inserts stay legible and retain their intended colors.
+- Fix issues in scope and recapture the same views. Report any missing theme, viewport or state as unverified. For critique-only requests, report findings and evidence gaps without changing the product.
+
+## Mandatory focus check
+
+Use `:focus-visible` for keyboard focus. Follow the initiating input when focus moves programmatically, including menu and dialog opening, selection, dismissal and return to the trigger. Keep focus management intact. Never blur a control or disable focus by screen width to hide a ring. Preserve native accessibility behavior, active text fields and editable content.
+
+Check a tap, mouse click and keyboard navigation on the same controls. Verify press and selection feedback without stray pointer rings. Switch from touch to Tab or arrow keys and back. Keyboard focus must be distinct from selection, visible over every surface and unclipped. Include buttons, dropdowns, menus and dialogs where present. Report any untested input methods.
 
 ## Review the result
 
